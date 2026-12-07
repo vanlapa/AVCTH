@@ -59,15 +59,13 @@
             เข้าสู่ระบบ
           </button>
 
-          <!-- ปุ่มลัดทดสอบใช้งานทุกตำแหน่ง -->
-          <div class="pt-4 border-t border-slate-200">
-            <p class="text-xs text-slate-500 font-semibold mb-2 text-center">⚡ คลิกปุ่มด้านล่างเพื่อทดลองเข้าสู่ระบบทันที (Quick Login):</p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-              <button type="button" onclick="quickLogin('user@company.com')" class="bg-slate-100 hover:bg-blue-50 border border-slate-300 py-1.5 px-2 rounded font-medium">👤 พนักงานทั่วไป</button>
-              <button type="button" onclick="quickLogin('head@company.com')" class="bg-slate-100 hover:bg-blue-50 border border-slate-300 py-1.5 px-2 rounded font-medium">👔 หัวหน้าแผนก (ขั้น1)</button>
-              <button type="button" onclick="quickLogin('mgr@company.com')" class="bg-slate-100 hover:bg-blue-50 border border-slate-300 py-1.5 px-2 rounded font-medium">🏅 ผู้จัดการ (ขั้น2)</button>
-              <button type="button" onclick="quickLogin('audit@company.com')" class="bg-slate-100 hover:bg-blue-50 border border-slate-300 py-1.5 px-2 rounded font-medium">🔍 ผู้ตรวจสอบ</button>
-              <button type="button" onclick="quickLogin('admin@company.com')" class="bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 py-1.5 px-2 rounded font-bold col-span-2 sm:col-span-2">⚙️ แอดมิน (ผู้สร้างเว็บ)</button>
+          <!-- คำแนะนำสำหรับผู้ใช้งานใหม่ที่ได้รับลิงก์ -->
+          <div class="pt-4 border-t border-slate-200 text-center space-y-2">
+            <p class="text-xs text-slate-600">
+              ยังไม่มีบัญชีเข้าใช้งานใช่หรือไม่? กรุณากดแท็บ <button type="button" onclick="switchAuthTab('register')" class="text-blue-700 font-bold underline">"สมัครอีเมล & รหัสผ่านใหม่"</button> ด้านบน และรอแอดมินอนุมัติสิทธิ์
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-2 text-xs text-amber-900">
+              <b>สำหรับแอดมิน (เจ้าของเว็บไซต์):</b> เข้าสู่ระบบด้วยอีเมล <span class="font-mono font-bold">admin@company.com</span> / รหัสผ่าน <span class="font-mono font-bold">admin123</span> (เปลี่ยนรหัสผ่านได้ในเมนูแอดมิน)
             </div>
           </div>
         </form>
@@ -477,6 +475,28 @@
             บันทึกข้อมูลบริษัท
           </button>
         </div>
+
+        <!-- ตั้งค่าเปลี่ยนอีเมลและรหัสผ่านของแอดมิน (เจ้าของลิงก์) -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-amber-300 space-y-4">
+          <h3 class="text-lg font-bold text-amber-900 border-b pb-2">🔐 เปลี่ยนอีเมลและรหัสผ่านของแอดมิน (เจ้าของลิงก์)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <label class="block font-semibold mb-1">ชื่อแอดมิน</label>
+              <input id="cfg-admin-name" type="text" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">อีเมลแอดมิน</label>
+              <input id="cfg-admin-email" type="email" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">รหัสผ่านใหม่</label>
+              <input id="cfg-admin-pass" type="text" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+          </div>
+          <button onclick="saveAdminAccount()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2 rounded-lg">
+            อัปเดตบัญชีแอดมิน
+          </button>
+        </div>
       </section>
 
     </main>
@@ -508,54 +528,21 @@
     };
 
     const DEFAULT_USERS = [
-      { email: 'admin@company.com', pass: 'admin123', name: 'แอดมิน (ผู้สร้างระบบ)', role: 'admin', status: 'ACTIVE' },
-      { email: 'user@company.com', pass: 'user123', name: 'สมชาย พนักงานขาย', role: 'user', status: 'ACTIVE' },
-      { email: 'head@company.com', pass: 'head123', name: 'สมหญิง หัวหน้าแผนก', role: 'head', status: 'ACTIVE' },
-      { email: 'mgr@company.com', pass: 'mgr123', name: 'วิชัย ผู้จัดการแผนก', role: 'manager', status: 'ACTIVE' },
-      { email: 'audit@company.com', pass: 'audit123', name: 'สุดา ผู้ตรวจสอบ', role: 'auditor', status: 'ACTIVE' }
+      { email: 'admin@company.com', pass: 'admin123', name: 'แอดมิน (เจ้าของเว็บไซต์)', role: 'admin', status: 'ACTIVE' }
     ];
 
     let companyInfo = JSON.parse(localStorage.getItem('exp_company_v1')) || DEFAULT_COMPANY;
-    let users = JSON.parse(localStorage.getItem('exp_users_v1')) || DEFAULT_USERS;
-    let expenses = JSON.parse(localStorage.getItem('exp_docs_v1')) || [];
+    let users = JSON.parse(localStorage.getItem('exp_users_v2')) || DEFAULT_USERS;
+    let expenses = JSON.parse(localStorage.getItem('exp_docs_v2')) || [];
     let currentUser = null;
     let currentMarketingSubType = 'marketing_advance';
     let tempVehicleItems = [];
 
     function saveAllData() {
       localStorage.setItem('exp_company_v1', JSON.stringify(companyInfo));
-      localStorage.setItem('exp_users_v1', JSON.stringify(users));
-      localStorage.setItem('exp_docs_v1', JSON.stringify(expenses));
+      localStorage.setItem('exp_users_v2', JSON.stringify(users));
+      localStorage.setItem('exp_docs_v2', JSON.stringify(expenses));
       updateBadges();
-    }
-
-    // สร้างข้อมูลตัวอย่าง 1 ชุดหากยังไม่มีข้อมูลในระบบเลย
-    if (expenses.length === 0) {
-      const today = new Date().toISOString().split('T')[0];
-      expenses.push({
-        id: 'EXP-2026-001',
-        formType: 'general',
-        formLabel: 'ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป',
-        date: today,
-        title: 'เดินทางพบลูกค้าและสำรวจตลาด จ.ชลบุรี (ตัวอย่างอนุมัติแล้ว)',
-        requesterEmail: 'user@company.com',
-        requesterName: 'สมชาย พนักงานขาย',
-        vehicleItems: [
-          { date: today, plate: 'กข-8899 กทม.', route: 'สำนักงานใหญ่ กทม. - นิคมอมตะซิตี้ จ.ชลบุรี', amount: 1800 }
-        ],
-        items: [
-          { date: today, category: 'เบี้ยเลี้ยง', desc: 'เบี้ยเลี้ยงปฏิบัติงานต่างจังหวัด', amount: 450 },
-          { date: today, category: 'ค่าน้ำมัน', desc: 'เติมน้ำมันเดินทางไป-กลับ', amount: 850 },
-          { date: today, category: 'ค่าจอดรถ', desc: 'ค่าจอดรถอาคารสำนักงานลูกค้า', amount: 120 }
-        ],
-        totalAmount: 3220,
-        status: 'APPROVED',
-        approver1Name: 'สมหญิง หัวหน้าแผนก',
-        approver1Date: today,
-        approver2Name: 'วิชัย ผู้จัดการแผนก',
-        approver2Date: today
-      });
-      saveAllData();
     }
 
     // ==================== ระบบเข้าสู่ระบบ & สมัครสมาชิก ====================
@@ -583,15 +570,10 @@
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass = document.getElementById('login-pass').value.trim();
       const user = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
-      if (!user) return alert('อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือไม่มีรายชื่อในระบบ');
-      if (user.status === 'PENDING') return alert('บัญชีของคุณอยู่ระหว่างรอการอนุมัติจาก แอดมิน (ผู้สร้างเว็บไซต์)');
+      if (!user) return alert('อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือยังไม่ได้สมัครสมาชิก');
+      if (user.status === 'PENDING') return alert('บัญชีของคุณอยู่ระหว่างรอการอนุมัติจาก แอดมิน (เจ้าของลิงก์)');
       if (user.status === 'REJECTED') return alert('คำขอสมัครของคุณถูกปฏิเสธโดยแอดมิน');
       startSession(user);
-    }
-
-    function quickLogin(email) {
-      const user = users.find(u => u.email === email);
-      if (user) startSession(user);
     }
 
     function startSession(user) {
@@ -1431,6 +1413,13 @@
       document.getElementById('cfg-comp-addr').value = companyInfo.address;
       document.getElementById('cfg-comp-logo').value = companyInfo.logo;
 
+      const adminAcc = users.find(u => u.role === 'admin');
+      if (adminAcc) {
+        document.getElementById('cfg-admin-name').value = adminAcc.name;
+        document.getElementById('cfg-admin-email').value = adminAcc.email;
+        document.getElementById('cfg-admin-pass').value = adminAcc.pass;
+      }
+
       const tbody = document.getElementById('admin-users-tbody');
       tbody.innerHTML = users.map(u => `
         <tr>
@@ -1447,6 +1436,21 @@
           </td>
         </tr>
       `).join('');
+    }
+
+    function saveAdminAccount() {
+      const adminAcc = users.find(u => u.role === 'admin');
+      if (!adminAcc) return;
+      const newName = document.getElementById('cfg-admin-name').value.trim();
+      const newEmail = document.getElementById('cfg-admin-email').value.trim().toLowerCase();
+      const newPass = document.getElementById('cfg-admin-pass').value.trim();
+      if (!newName || !newEmail || !newPass) return alert('กรุณากรอกข้อมูลแอดมินให้ครบทุกช่อง');
+      adminAcc.name = newName;
+      adminAcc.email = newEmail;
+      adminAcc.pass = newPass;
+      saveAllData();
+      renderAdminPanel();
+      alert('อัปเดตอีเมลและรหัสผ่านแอดมินเรียบร้อยแล้ว');
     }
 
     function adminSetUserStatus(email, newStatus) {
