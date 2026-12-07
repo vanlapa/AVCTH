@@ -6,9 +6,11 @@
   <title>ระบบเบิกค่าใช้จ่ายและการตลาดออนไลน์</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Sarabun', sans-serif; }
+    body {
+      font-family: 'Sarabun', sans-serif;
+    }
     .page-break-new {
       page-break-before: always;
       break-before: page;
@@ -17,218 +19,241 @@
       border-top: 2px dashed #94a3b8;
     }
     @media print {
-      .page-break-new { border-top: none; margin-top: 0; padding-top: 0; }
-      .no-print { display: none !important; }
+      .no-print {
+        display: none !important;
+      }
+      .page-break-new {
+        border-top: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- ==================== 1. หน้าจอเข้าสู่ระบบ / สมัครสมาชิก ==================== -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden border border-slate-200">
-      <!-- หัวโลโก้และชื่อบริษัท -->
-      <div class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white p-6 text-center">
-        <img id="auth-company-logo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Logo" class="w-16 h-16 mx-auto mb-2 rounded-full bg-white p-1.5 object-contain shadow" />
+  <!-- ==================== 1. หน้าเข้าสู่ระบบ / สมัครสมาชิก ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-6 text-center">
+        <img id="auth-company-logo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" onerror="this.src='https://placehold.co/80x80/1e3a8a/ffffff?text=LOGO'" alt="Logo" class="w-16 h-16 mx-auto rounded-full bg-white p-1.5 object-contain shadow mb-3" />
         <h1 id="auth-company-name" class="text-xl font-bold">บริษัท ตัวอย่าง การตลาดและบริการ จำกัด</h1>
-        <p class="text-blue-200 text-sm mt-1">ระบบเบิกค่าใช้จ่ายและการตลาดออนไลน์</p>
+        <p class="text-xs text-blue-200 mt-1">ระบบเบิกค่าใช้จ่ายและการตลาดออนไลน์</p>
       </div>
 
-      <!-- ปุ่มสลับแท็บ -->
-      <div class="flex border-b bg-slate-50">
-        <button id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 py-3 font-bold text-blue-700 border-b-2 border-blue-700 bg-white">
+      <div class="flex border-b border-slate-200">
+        <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="flex-1 py-3 font-bold text-sm text-blue-800 border-b-2 border-blue-800 bg-blue-50/50">
           เข้าสู่ระบบ
         </button>
-        <button id="tab-btn-register" onclick="switchAuthTab('register')" class="flex-1 py-3 font-semibold text-slate-500 hover:text-blue-700">
-          สมัครอีเมล & รหัสผ่านใหม่
+        <button id="tab-register" type="button" onclick="switchAuthTab('register')" class="flex-1 py-3 font-bold text-sm text-slate-500 hover:text-slate-800">
+          สมัครอีเมล &amp; รหัสผ่านใหม่
         </button>
       </div>
 
-      <div class="p-6">
-        <!-- ฟอร์มเข้าสู่ระบบ -->
-        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">อีเมล (Email)</label>
-            <input id="login-email" type="email" required placeholder="เช่น user@company.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">รหัสผ่าน (Password)</label>
-            <input id="login-pass" type="password" required placeholder="ระบุรหัสผ่าน" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-2.5 rounded-lg shadow transition">
-            เข้าสู่ระบบ
-          </button>
+      <!-- ฟอร์มเข้าสู่ระบบ -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">อีเมล (Email)</label>
+          <input id="login-email" type="email" required placeholder="เช่น user@company.com" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+          <input id="login-pass" type="password" required placeholder="กรอกรหัสผ่าน" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <button type="submit" class="w-full bg-blue-800 hover:bg-blue-900 text-white font-bold py-2.5 rounded-lg shadow transition">
+          เข้าสู่ระบบ
+        </button>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1">
+          <div class="font-bold text-slate-800">สิทธิ์การเข้าใช้งาน:</div>
+          <div>• ผู้ใช้งานทั่วไป: กรุณากดแท็บ <b>"สมัครอีเมล &amp; รหัสผ่านใหม่"</b> และรอแอดมินอนุมัติ</div>
+          <div>• แอดมิน (เจ้าของลิงก์): <span class="font-mono text-blue-700">admin@company.com</span> / <span class="font-mono text-blue-700">admin123</span></div>
+        </div>
+      </form>
 
-          <!-- คำแนะนำสำหรับผู้ใช้งานใหม่ที่ได้รับลิงก์ -->
-          <div class="pt-4 border-t border-slate-200 text-center space-y-2">
-            <p class="text-xs text-slate-600">
-              ยังไม่มีบัญชีเข้าใช้งานใช่หรือไม่? กรุณากดแท็บ <button type="button" onclick="switchAuthTab('register')" class="text-blue-700 font-bold underline">"สมัครอีเมล & รหัสผ่านใหม่"</button> ด้านบน และรอแอดมินอนุมัติสิทธิ์
-            </p>
-            <div class="bg-amber-50 border border-amber-200 rounded-lg p-2 text-xs text-amber-900">
-              <b>สำหรับแอดมิน (เจ้าของเว็บไซต์):</b> เข้าสู่ระบบด้วยอีเมล <span class="font-mono font-bold">admin@company.com</span> / รหัสผ่าน <span class="font-mono font-bold">admin123</span> (เปลี่ยนรหัสผ่านได้ในเมนูแอดมิน)
-            </div>
-          </div>
-        </form>
-
-        <!-- ฟอร์มสมัครอีเมลและรหัสผ่านเอง -->
-        <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3 hidden">
-          <div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-2.5 rounded-lg">
-            * เมื่อสมัครเสร็จแล้ว ระบบจะส่งคำขอไปยัง <b>แอดมิน (ผู้สร้างเว็บไซต์)</b> เพื่ออนุมัติสิทธิ์ก่อนจึงจะเข้าสู่ระบบได้
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">ชื่อ-นามสกุล</label>
-            <input id="reg-name" type="text" required placeholder="เช่น นายสมชาย ใจดี" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">อีเมลที่ต้องการใช้</label>
-            <input id="reg-email" type="email" required placeholder="name@company.com" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">ตั้งรหัสผ่าน</label>
-            <input id="reg-pass" type="password" required placeholder="ตั้งรหัสผ่านของคุณ" class="w-full border border-slate-300 rounded-lg px-3 py-2" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">ตำแหน่ง / บทบาท</label>
-            <select id="reg-role" class="w-full border border-slate-300 rounded-lg px-3 py-2">
-              <option value="user">พนักงานทั่วไป (ผู้ขอเบิก)</option>
-              <option value="head">หัวหน้าแผนก (ผู้อนุมัติลำดับที่ 1)</option>
-              <option value="manager">ผู้จัดการแผนก (ผู้อนุมัติลำดับที่ 2)</option>
-              <option value="auditor">ผู้ตรวจสอบ (อนุมัติยกเลิกรายการ)</option>
-            </select>
-          </div>
-          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg shadow">
-            ส่งคำขอสมัครเข้าใช้งาน
-          </button>
-        </form>
-      </div>
+      <!-- ฟอร์มสมัครสมาชิก -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล</label>
+          <input id="reg-name" type="text" required placeholder="เช่น นายสมชาย ใจดี" class="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">อีเมล (Email)</label>
+          <input id="reg-email" type="email" required placeholder="name@company.com" class="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ตั้งรหัสผ่าน</label>
+          <input id="reg-pass" type="password" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ตำแหน่ง / บทบาท</label>
+          <select id="reg-role" class="w-full border border-slate-300 rounded-lg px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="user">พนักงานทั่วไป (ผู้ขอเบิก)</option>
+            <option value="head">หัวหน้าแผนก (ผู้อนุมัติลำดับที่ 1)</option>
+            <option value="manager">ผู้จัดการแผนก (ผู้อนุมัติลำดับที่ 2)</option>
+            <option value="auditor">ผู้ตรวจสอบ (Auditor - อนุมัติยกเลิก)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg shadow transition">
+          ส่งคำขอสมัครสมาชิก
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== 2. หน้าจอหลักของระบบ ==================== -->
-  <div id="main-app" class="hidden min-h-screen flex flex-col md:flex-row">
-    <!-- แถบเมนูซ้าย -->
-    <aside class="w-full md:w-64 bg-slate-900 text-white flex flex-col justify-between shrink-0">
+  <!-- ==================== 2. หน้าหลักของระบบ ==================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- แถบเมนูด้านซ้าย -->
+    <aside class="w-full lg:w-72 bg-slate-900 text-white flex flex-col justify-between shrink-0 no-print">
       <div>
         <div class="p-4 border-b border-slate-800 flex items-center gap-3">
-          <img id="nav-company-logo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="w-10 h-10 rounded-lg bg-white p-1 object-contain" />
+          <img id="nav-company-logo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" onerror="this.src='https://placehold.co/60x60/1e3a8a/ffffff?text=LOGO'" alt="Logo" class="w-11 h-11 rounded-lg bg-white p-1 object-contain shrink-0" />
           <div class="overflow-hidden">
             <div id="nav-company-name" class="font-bold text-sm truncate">บริษัท ตัวอย่าง จำกัด</div>
             <div id="nav-user-badge" class="text-xs text-blue-300 truncate">ผู้ใช้งาน</div>
+            <div id="cloud-status-badge" class="text-[11px] text-amber-300 mt-0.5">⚪ โหมดออฟไลน์ (ยังไม่ต่อ Google Sheets)</div>
           </div>
         </div>
 
-        <nav class="p-3 space-y-1 text-sm">
-          <button onclick="showSection('sec-forms')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 font-medium bg-blue-700">
-            📝 กรอกแบบฟอร์มเบิก (5 ฟอร์ม)
+        <nav class="p-3 space-y-1.5 text-sm">
+          <button type="button" onclick="showSection('sec-forms')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2.5 font-medium bg-blue-800 text-white">
+            <span>📝 สร้างรายการเบิกใหม่ (5 ฟอร์ม)</span>
           </button>
-          <button onclick="showSection('sec-trip')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 font-medium">
-            🚗 ใบแสดงรายละเอียดทริป
+          <button type="button" onclick="showSection('sec-trip')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2.5 font-medium text-slate-200">
+            <span>🚗 ใบแสดงรายละเอียดทริป</span>
           </button>
-          <button onclick="showSection('sec-history')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2 font-medium">
-            📂 ประวัติการทำรายการ & พิมพ์
+          <button type="button" onclick="showSection('sec-history')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2.5 font-medium text-slate-200">
+            <span>📂 ประวัติรายการ &amp; พิมพ์เอกสาร</span>
           </button>
-          <button onclick="showSection('sec-approvals')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center justify-between font-medium">
-            <span>✅ ศูนย์อนุมัติรายการ</span>
+          <button type="button" onclick="showSection('sec-approvals')" class="nav-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center justify-between font-medium text-slate-200">
+            <span>✅ ศูนย์อนุมัติ / ตรวจสอบ</span>
             <span id="badge-pending-docs" class="bg-rose-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
           </button>
-          <button id="menu-admin" onclick="showSection('sec-admin')" class="nav-item hidden w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center justify-between font-medium text-amber-300">
-            <span>⚙️ แอดมิน: อนุมัติสมัคร & โลโก้</span>
+          <button id="menu-admin" type="button" onclick="showSection('sec-admin')" class="nav-item hidden w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center justify-between font-medium text-amber-300">
+            <span>⚙️ แอดมิน: อนุมัติสมัคร &amp; Google Sheets</span>
             <span id="badge-pending-users" class="bg-amber-500 text-slate-900 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
           </button>
         </nav>
       </div>
 
       <div class="p-4 border-t border-slate-800 space-y-2">
-        <button onclick="exportAllToExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-3 rounded-lg text-sm font-bold shadow">
+        <button type="button" onclick="syncFromGoogleSheets(true)" class="w-full bg-sky-600 hover:bg-sky-700 text-white py-2 px-3 rounded-lg text-sm font-bold shadow">
+          🔄 ซิงก์ข้อมูลล่าสุด
+        </button>
+        <button type="button" onclick="exportAllToExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-3 rounded-lg text-sm font-bold shadow">
           📥 ดึงข้อมูลเป็นไฟล์ Excel
         </button>
-        <button onclick="logout()" class="w-full bg-slate-800 hover:bg-rose-700 text-slate-200 py-2 px-3 rounded-lg text-sm">
+        <button type="button" onclick="logout()" class="w-full bg-slate-800 hover:bg-rose-700 text-slate-200 hover:text-white py-2 px-3 rounded-lg text-sm font-medium transition">
           🚪 ออกจากระบบ
         </button>
       </div>
     </aside>
 
-    <!-- พื้นที่เนื้อหาหลัก -->
-    <main class="flex-1 p-4 md:p-6 overflow-y-auto">
-      
-      <!-- ส่วนที่ 1: กรอกแบบฟอร์มเบิก (5 ฟอร์ม) -->
-      <section id="sec-forms" class="space-y-6">
+    <!-- พื้นที่เนื้อหาหลักด้านขวา -->
+    <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto space-y-6">
+      <!-- หัวกระดาษมาตรฐานบริษัท -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row items-center gap-4">
+        <img id="hdr-company-logo" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" onerror="this.src='https://placehold.co/80x80/1e3a8a/ffffff?text=LOGO'" alt="Company Logo" class="w-16 h-16 object-contain rounded-lg border border-slate-200 p-1 bg-white" />
+        <div class="text-center sm:text-left">
+          <h2 id="hdr-company-name-th" class="text-lg md:text-xl font-bold text-slate-900">บริษัท ตัวอย่าง การตลาดและบริการ จำกัด</h2>
+          <p id="hdr-company-name-en" class="text-xs font-semibold text-blue-800">SAMPLE MARKETING &amp; SERVICES CO., LTD.</p>
+          <p id="hdr-company-address" class="text-xs text-slate-500 mt-0.5">99/9 อาคารสำนักงานใหญ่ ถนนสุขุมวิท กรุงเทพฯ 10110 โทร. 02-123-4567</p>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 1: สร้างรายการเบิก (5 ฟอร์ม) ==================== -->
+      <section id="sec-forms" class="app-section space-y-6">
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <h2 class="text-lg font-bold text-slate-800 mb-3">เลือกแบบฟอร์มที่ต้องการทำรายการ</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-sm">
-            <button onclick="selectFormType('general')" id="btn-ft-general" class="ft-btn p-2.5 rounded-lg border-2 border-blue-600 bg-blue-50 font-bold text-blue-800 text-left">
-              1. ใบเบิกค่าใช้จ่าย + ค่าพาหนะ
+          <h3 class="text-base font-bold text-slate-800 mb-3">เลือกประเภทแบบฟอร์มที่ต้องการเบิก</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <button type="button" onclick="selectExpenseForm('general')" id="btn-form-general" class="form-selector-btn p-3 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-bold text-xs text-left shadow-sm">
+              1. ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป (+ใบแนบค่าพาหนะ)
             </button>
-            <button onclick="selectFormType('entertainment')" id="btn-ft-entertainment" class="ft-btn p-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold text-left">
-              2. ใบเบิกค่ารับรอง
+            <button type="button" onclick="selectExpenseForm('entertainment')" id="btn-form-entertainment" class="form-selector-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs text-left">
+              2. ใบเบิกค่ารับรอง (ระบุ รพ. &amp; แพทย์)
             </button>
-            <button onclick="selectFormType('marketing_advance')" id="btn-ft-marketing_advance" class="ft-btn p-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold text-left">
-              3. เบิก Advance (การตลาด)
+            <button type="button" onclick="selectExpenseForm('marketing_advance')" id="btn-form-marketing_advance" class="form-selector-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs text-left">
+              3. ใบเบิกกิจกรรมการตลาด (เบิก Advance)
             </button>
-            <button onclick="selectFormType('marketing_clear')" id="btn-ft-marketing_clear" class="ft-btn p-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold text-left">
-              4. ใบเคลียร์เงินสนับสนุน
+            <button type="button" onclick="selectExpenseForm('marketing_support')" id="btn-form-marketing_support" class="form-selector-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs text-left">
+              4. ใบเบิกกิจกรรมการตลาด (สนับสนุนกิจกรรม)
             </button>
-            <button onclick="selectFormType('marketing_support')" id="btn-ft-marketing_support" class="ft-btn p-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold text-left">
-              5. สนับสนุนกิจกรรมการตลาด
+            <button type="button" onclick="selectExpenseForm('marketing_clear')" id="btn-form-marketing_clear" class="form-selector-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs text-left">
+              5. ใบเคลียร์เงินสนับสนุน (อ้างอิง Advance)
             </button>
           </div>
         </div>
 
-        <!-- ฟอร์ม 1: ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป + ใบแนบใบเบิกค่าพาหนะ -->
-        <div id="panel-general" class="form-panel bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+        <!-- ฟอร์ม 1: ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป + ใบแนบค่าพาหนะ -->
+        <div id="panel-form-general" class="form-panel bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
           <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
             <div>
-              <h3 class="text-xl font-bold text-blue-900">ฟอร์มที่ 1: ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป</h3>
-              <p class="text-xs text-slate-500">กรอกค่าเช่ารถยนต์ในใบแนบค่าพาหนะ (ยอดจะลงในใบแสดงทริปและใบเบิกอัตโนมัติ)</p>
+              <h3 class="text-lg font-bold text-blue-900">ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป</h3>
+              <p class="text-xs text-slate-500">รายการค่าเช่ารถยนต์ในใบแนบจะไปลงในใบเบิก และแสดงรายละเอียดในใบแสดงทริป (ขึ้นหน้ากระดาษใหม่เมื่อพิมพ์)</p>
             </div>
-            <button type="button" onclick="demoFillAndSubmitGeneral()" class="bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow">
-              ⚡ เติมข้อมูลตัวอย่าง & บันทึกทันที
-            </button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold mb-1">วัตถุประสงค์ / ชื่อทริปการเดินทาง *</label>
-              <input id="gen-title" type="text" placeholder="เช่น เดินทางพบลูกค้าต่างจังหวัด" class="w-full border rounded-lg px-3 py-2" />
+              <input id="gen-title" type="text" placeholder="เช่น เดินทางพบลูกค้าโรงพยาบาลต่างจังหวัด" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">วันที่ยื่นเอกสาร</label>
-              <input id="gen-date" type="date" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">วันที่จัดทำเอกสาร *</label>
+              <input id="gen-date" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
 
-          <!-- กรอบใบแนบใบเบิกค่าพาหนะ -->
-          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-3">
+          <!-- ส่วนใบแนบใบเบิกค่าพาหนะ -->
+          <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-4 space-y-3">
             <div class="flex justify-between items-center">
-              <h4 class="font-bold text-sky-900">🚗 ส่วนที่ 1: ใบแนบใบเบิกค่าพาหนะ (เฉพาะค่าเช่ารถยนต์ — จะแสดงรายละเอียดในใบทริป & ขึ้นหน้ากระดาษใหม่)</h4>
+              <h4 class="font-bold text-amber-900 text-sm">🚗 ใบแนบใบเบิกค่าพาหนะ (แสดงรายละเอียดในใบแสดงทริป &amp; ขึ้นหน้ากระดาษใหม่)</h4>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-              <input id="veh-date" type="date" class="border rounded px-2.5 py-1.5 bg-white text-sm" />
-              <input id="veh-plate" type="text" placeholder="ทะเบียนรถ เช่น กข-1234" class="border rounded px-2.5 py-1.5 bg-white text-sm" />
-              <input id="veh-route" type="text" placeholder="เส้นทาง (ต้นทาง - ปลายทาง)" class="border rounded px-2.5 py-1.5 bg-white text-sm" />
-              <div class="flex gap-1">
-                <input id="veh-amount" type="number" placeholder="ค่าเช่ารถ (บาท)" class="w-full border rounded px-2.5 py-1.5 bg-white text-sm" />
-                <button type="button" onclick="addVehicleItem()" class="bg-sky-700 hover:bg-sky-800 text-white px-3 py-1.5 rounded text-sm font-bold shrink-0">+ เพิ่ม</button>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input id="veh-date" type="date" class="border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white" />
+              <input id="veh-plate" type="text" placeholder="ทะเบียนรถ เช่น กข-1234" class="border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white" />
+              <input id="veh-route" type="text" placeholder="เส้นทาง / รายละเอียดการเดินทาง" class="border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white" />
+              <div class="flex gap-2">
+                <input id="veh-amount" type="number" min="0" step="0.01" placeholder="ค่าเช่ารถ (บาท)" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm bg-white" />
+                <button type="button" onclick="addVehicleItem()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3.5 py-2 rounded-lg text-sm shrink-0">
+                  + เพิ่ม
+                </button>
               </div>
             </div>
-            <div id="veh-list-preview" class="text-sm space-y-1"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border border-amber-200 bg-white rounded-lg overflow-hidden">
+                <thead class="bg-amber-100 text-amber-950">
+                  <tr>
+                    <th class="p-2 text-left">วันที่</th>
+                    <th class="p-2 text-left">ทะเบียนรถ</th>
+                    <th class="p-2 text-left">เส้นทาง / รายละเอียด</th>
+                    <th class="p-2 text-right">ค่าเช่ารถยนต์ (บาท)</th>
+                    <th class="p-2 text-center w-16">ลบ</th>
+                  </tr>
+                </thead>
+                <tbody id="veh-items-tbody">
+                  <tr><td colspan="5" class="p-3 text-center text-slate-400">ยังไม่มีรายการใบแนบค่าพาหนะ</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- กรอบรายการค่าใช้จ่ายในใบเบิก -->
+          <!-- รายการค่าใช้จ่ายเดินทางและทั่วไป -->
           <div class="space-y-3">
             <div class="flex justify-between items-center">
-              <h4 class="font-bold text-slate-800">🧾 ส่วนที่ 2: รายการค่าใช้จ่ายในใบเบิก (ตัวเลขเงินจะลงในใบแสดงทริปตามวันที่อัตโนมัติ)</h4>
-              <button type="button" onclick="addGeneralItemRow()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs px-3 py-1.5 rounded-lg font-semibold">+ เพิ่มรายการเบิก</button>
+              <h4 class="font-bold text-slate-800 text-sm">รายการค่าใช้จ่ายเดินทางและทั่วไป (ตัวเลขจะลงในใบแสดงทริปตามวันที่)</h4>
+              <button type="button" onclick="addGeneralItemRow()" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                + เพิ่มแถวค่าใช้จ่าย
+              </button>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-sm border">
-                <thead class="bg-slate-100">
+              <table class="w-full text-xs border border-slate-200 rounded-lg">
+                <thead class="bg-slate-100 text-slate-700">
                   <tr>
-                    <th class="border p-2 w-36">วันที่</th>
-                    <th class="border p-2 w-48">หมวดหมู่ค่าใช้จ่าย</th>
-                    <th class="border p-2">รายละเอียด / ระบุเพิ่มเติม</th>
-                    <th class="border p-2 w-32">จำนวนเงิน (บาท)</th>
-                    <th class="border p-2 w-12">ลบ</th>
+                    <th class="p-2 text-left w-36">วันที่</th>
+                    <th class="p-2 text-left w-44">หมวดหมู่</th>
+                    <th class="p-2 text-left">รายละเอียด (แสดงในใบเบิกเท่านั้น)</th>
+                    <th class="p-2 text-right w-36">จำนวนเงิน (บาท)</th>
+                    <th class="p-2 text-center w-14">ลบ</th>
                   </tr>
                 </thead>
                 <tbody id="gen-items-tbody"></tbody>
@@ -236,210 +261,204 @@
             </div>
           </div>
 
-          <div class="flex justify-between items-center pt-4 border-t">
-            <div class="text-lg font-bold">ยอดรวมใบเบิกทั้งสิ้น: <span id="gen-grand-total" class="text-blue-700">0.00</span> บาท</div>
-            <button type="button" onclick="submitGeneralForm()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-lg shadow">
-              💾 บันทึกใบเบิกและส่งอนุมัติ
+          <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t">
+            <div class="text-base font-bold text-slate-900">
+              ยอดเบิกรวมทั้งสิ้น: <span id="gen-grand-total" class="text-blue-700 text-xl">0.00</span> บาท
+            </div>
+            <button type="button" onclick="submitGeneralForm()" class="w-full sm:w-auto bg-blue-800 hover:bg-blue-900 text-white font-bold px-6 py-2.5 rounded-xl shadow">
+              💾 บันทึกและส่งขออนุมัติ
             </button>
           </div>
         </div>
 
         <!-- ฟอร์ม 2: ใบเบิกค่ารับรอง -->
-        <div id="panel-entertainment" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <h3 class="text-xl font-bold text-blue-900 border-b pb-2">ฟอร์มที่ 2: ใบเบิกค่ารับรอง</h3>
+        <div id="panel-form-entertainment" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-lg font-bold text-blue-900 border-b pb-2">ใบเบิกค่ารับรอง</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold mb-1">วันที่เกิดค่าใช้จ่าย *</label>
-              <input id="ent-date" type="date" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">วันที่รับรอง *</label>
+              <input id="ent-date" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">จำนวนเงิน (บาท) *</label>
-              <input id="ent-amount" type="number" placeholder="0.00" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">จำนวนเงินค่ารับรอง (บาท) *</label>
+              <input id="ent-amount" type="number" min="0" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ชื่อโรงพยาบาล *</label>
-              <input id="ent-hospital" type="text" placeholder="ระบุชื่อโรงพยาบาล" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1 text-rose-700">ชื่อโรงพยาบาล *</label>
+              <input id="ent-hospital" type="text" placeholder="ระบุชื่อโรงพยาบาล" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ชื่อแพทย์ *</label>
-              <input id="ent-doctor" type="text" placeholder="ระบุชื่อแพทย์ผู้รับรอง" class="w-full border rounded-lg px-3 py-2" />
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">รายละเอียดค่ารับรอง / สถานที่ *</label>
-              <input id="ent-detail" type="text" placeholder="เช่น เลี้ยงรับรองอาหารกลางวันประชุมวิชาการ" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1 text-rose-700">ชื่อแพทย์ *</label>
+              <input id="ent-doctor" type="text" placeholder="ระบุชื่อแพทย์ผู้รับรอง" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
-          <div class="text-right pt-3 border-t">
-            <button type="button" onclick="submitEntertainmentForm()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-lg shadow">
+          <div>
+            <label class="block text-sm font-semibold mb-1">รายละเอียดและสถานที่รับรอง *</label>
+            <textarea id="ent-detail" rows="3" placeholder="ระบุรายละเอียดการเลี้ยงรับรอง" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="submitEntertainmentForm()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-6 py-2.5 rounded-xl shadow">
               💾 บันทึกใบเบิกค่ารับรอง
             </button>
           </div>
         </div>
 
-        <!-- ฟอร์ม 3 & 5: ใบเบิกกิจกรรมการตลาด (เบิก Advance / สนับสนุนกิจกรรมการตลาด) -->
-        <div id="panel-marketing" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <h3 id="mkt-form-title" class="text-xl font-bold text-blue-900 border-b pb-2">ฟอร์ม: ใบเบิกกิจกรรมการตลาด</h3>
-          <p class="text-xs text-rose-600 font-semibold">* บังคับกรอกให้ครบทุกหัวข้อ</p>
+        <!-- ฟอร์ม 3 & 4: ใบเบิกกิจกรรมการตลาด -->
+        <div id="panel-form-marketing" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <h3 id="mkt-form-heading" class="text-lg font-bold text-blue-900 border-b pb-2">ใบเบิกกิจกรรมการตลาด (เบิก Advance)</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-semibold mb-1">วันที่ทำรายการ *</label>
-              <input id="mkt-date" type="date" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">วันที่ขอเบิก *</label>
+              <input id="mkt-date" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1">ชื่อโครงการ / กิจกรรมการตลาด *</label>
-              <input id="mkt-project" type="text" placeholder="ระบุชื่อกิจกรรม" class="w-full border rounded-lg px-3 py-2" />
+              <input id="mkt-project" type="text" placeholder="ระบุชื่อโครงการ" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">โรงพยาบาล / หน่วยงานลูกค้า *</label>
-              <input id="mkt-target" type="text" placeholder="ระบุชื่อโรงพยาบาลหรือหน่วยงาน" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">กลุ่มเป้าหมาย / สถานที่จัดกิจกรรม *</label>
+              <input id="mkt-target" type="text" placeholder="ระบุกลุ่มลูกค้าหรือโรงพยาบาล" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-sm font-semibold mb-1">งบประมาณที่ขอเบิก (บาท) *</label>
-              <input id="mkt-amount" type="number" placeholder="0.00" class="w-full border rounded-lg px-3 py-2" />
+              <input id="mkt-amount" type="number" min="0" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ยอดขายปีปัจจุบัน (บาท) *</label>
-              <input id="mkt-sales-curr" type="number" placeholder="ระบุยอดขายปีปัจจุบัน" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1 text-indigo-800">ยอดขายปีปัจจุบัน (บาท) *</label>
+              <input id="mkt-sales-curr" type="number" min="0" step="0.01" placeholder="กรอกยอดขายปีปัจจุบัน" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ยอดขายปีที่แล้ว (บาท) *</label>
-              <input id="mkt-sales-last" type="number" placeholder="ระบุยอดขายปีที่แล้ว" class="w-full border rounded-lg px-3 py-2" />
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">วัตถุประสงค์และรายละเอียดกิจกรรม *</label>
-              <textarea id="mkt-detail" rows="2" placeholder="อธิบายรายละเอียดกิจกรรม" class="w-full border rounded-lg px-3 py-2"></textarea>
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">ความเห็น / ข้อเสนอแนะของผู้ขอเบิก *</label>
-              <textarea id="mkt-comment" rows="2" placeholder="ระบุความเห็นและข้อเสนอแนะ" class="w-full border rounded-lg px-3 py-2"></textarea>
+              <label class="block text-sm font-semibold mb-1 text-indigo-800">ยอดขายปีที่แล้ว (บาท) *</label>
+              <input id="mkt-sales-last" type="number" min="0" step="0.01" placeholder="กรอกยอดขายปีที่แล้ว" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
-          <div class="text-right pt-3 border-t">
-            <button type="button" onclick="submitMarketingForm()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-lg shadow">
+          <div>
+            <label class="block text-sm font-semibold mb-1">รายละเอียดกิจกรรม *</label>
+            <textarea id="mkt-detail" rows="2" placeholder="ระบุรายละเอียดแผนการจัดกิจกรรม" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1 text-indigo-800">ความเห็นข้อเสนอแนะ (ผู้ขอเบิก) *</label>
+            <textarea id="mkt-comment" rows="2" placeholder="ระบุความเห็นข้อเสนอแนะประกอบการพิจารณา" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="submitMarketingForm()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-6 py-2.5 rounded-xl shadow">
               💾 บันทึกใบเบิกกิจกรรมการตลาด
             </button>
           </div>
         </div>
 
-        <!-- ฟอร์ม 4: ใบเคลียร์เงินสนับสนุน (ดึงจาก เบิก Advance ที่อนุมัติแล้วและยังไม่เคลียร์) -->
-        <div id="panel-clear" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <h3 class="text-xl font-bold text-blue-900 border-b pb-2">ฟอร์มที่ 4: ใบเคลียร์เงินสนับสนุน (เคลียร์ Advance)</h3>
+        <!-- ฟอร์ม 5: ใบเคลียร์เงินสนับสนุน -->
+        <div id="panel-form-clear" class="form-panel hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-lg font-bold text-blue-900 border-b pb-2">ใบเคลียร์เงินสนับสนุน (อ้างอิงรายการเบิก Advance ที่อนุมัติแล้ว)</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">เลือกรายการ "เบิก Advance" ที่อนุมัติแล้วและยังไม่มีประวัติเคลียร์ *</label>
-              <select id="clr-advance-select" onchange="onSelectAdvanceToClear()" class="w-full border border-blue-400 bg-blue-50 rounded-lg px-3 py-2 font-semibold"></select>
+            <div>
+              <label class="block text-sm font-semibold mb-1">เลือกรายการเบิก Advance ที่อนุมัติแล้ว *</label>
+              <select id="clr-advance-select" onchange="updateClearAdvanceCalc()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ยอดเงินที่เบิก Advance ไป (บาท)</label>
-              <input id="clr-adv-amount" type="number" readonly class="w-full border bg-slate-100 rounded-lg px-3 py-2 font-bold" />
+              <label class="block text-sm font-semibold mb-1">วันที่เคลียร์เงิน *</label>
+              <input id="clr-date" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-sm font-semibold mb-1">ยอดใช้จ่ายจริงตามใบเสร็จ (บาท) *</label>
-              <input id="clr-actual-amount" type="number" oninput="calcClearDiff()" placeholder="0.00" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-sm font-semibold mb-1">ยอดเงินที่ใช้จ่ายจริงตามใบเสร็จ (บาท) *</label>
+              <input id="clr-actual-amount" type="number" min="0" step="0.01" oninput="updateClearAdvanceCalc()" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">วันที่เคลียร์เอกสาร</label>
-              <input id="clr-date" type="date" class="w-full border rounded-lg px-3 py-2" />
-            </div>
-            <div>
-              <label class="block text-sm font-semibold mb-1">สรุปส่วนต่าง (คืนบริษัท / เบิกเพิ่ม)</label>
-              <div id="clr-diff-text" class="py-2 px-3 bg-slate-100 rounded-lg font-bold text-slate-700">-</div>
-            </div>
-            <div class="md:col-span-2">
-              <label class="block text-sm font-semibold mb-1">รายละเอียดการใช้จ่ายจริง *</label>
-              <textarea id="clr-detail" rows="2" placeholder="สรุปรายการค่าใช้จ่ายจริงที่เกิดขึ้น" class="w-full border rounded-lg px-3 py-2"></textarea>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col justify-center">
+              <div class="text-xs text-slate-500">สรุปส่วนต่าง (เงินคืนบริษัท / เบิกเพิ่ม):</div>
+              <div id="clr-diff-text" class="text-sm font-bold text-blue-800 mt-0.5">-</div>
             </div>
           </div>
-          <div class="text-right pt-3 border-t">
-            <button type="button" onclick="submitClearAdvanceForm()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-lg shadow">
+          <div>
+            <label class="block text-sm font-semibold mb-1">รายละเอียดการใช้จ่ายจริง *</label>
+            <textarea id="clr-detail" rows="3" placeholder="ระบุสรุปรายการใบเสร็จและค่าใช้จ่ายจริง" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="submitClearAdvanceForm()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-6 py-2.5 rounded-xl shadow">
               💾 บันทึกใบเคลียร์เงินสนับสนุน
             </button>
           </div>
         </div>
       </section>
 
-      <!-- ส่วนที่ 2: ใบแสดงรายละเอียดทริป -->
-      <section id="sec-trip" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+      <!-- ==================== SECTION 2: ใบแสดงรายละเอียดทริป ==================== -->
+      <section id="sec-trip" class="app-section hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b pb-3">
           <div>
-            <h2 class="text-xl font-bold text-blue-900">ใบแสดงรายละเอียดทริป (สรุปรายวันอัตโนมัติ)</h2>
-            <p class="text-xs text-slate-600">
-              * ช่อง <b>รายละเอียด</b> แสดงเฉพาะรายการจาก <b>ใบแนบใบเบิกค่าพาหนะ</b> เท่านั้น | ส่วน <b>จำนวนเงิน</b> ดึงยอดทุกรายการมาลงตามวันที่และหมวดหมู่
-            </p>
+            <h3 class="text-lg font-bold text-slate-900">ใบแสดงรายละเอียดทริป</h3>
+            <p class="text-xs text-slate-500">คอลัมน์ "รายละเอียด" แสดงเฉพาะรายการจากใบแนบใบเบิกค่าพาหนะ ส่วนตัวเลขเงินดึงครบทุกหมวดตามวันที่</p>
           </div>
-          <button onclick="printTripSheet()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow">
+          <button type="button" onclick="printTripSheet()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-sm shadow">
             🖨️ พิมพ์ใบแสดงรายละเอียดทริป
           </button>
         </div>
-
-        <div id="trip-printable-area">
-          <div id="trip-company-header" class="mb-4"></div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse border border-slate-400">
-              <thead class="bg-slate-200">
-                <tr>
-                  <th class="border border-slate-400 p-2 w-28">วันที่</th>
-                  <th class="border border-slate-400 p-2">รายละเอียด (เฉพาะจากใบแนบค่าพาหนะ)</th>
-                  <th class="border border-slate-400 p-2 w-28 text-right">เบี้ยเลี้ยง</th>
-                  <th class="border border-slate-400 p-2 w-28 text-right">ค่าเช่ารถยนต์</th>
-                  <th class="border border-slate-400 p-2 w-28 text-right">ค่าน้ำมัน</th>
-                  <th class="border border-slate-400 p-2 w-28 text-right">อื่นๆ</th>
-                  <th class="border border-slate-400 p-2 w-32 text-right">รวมต่อวัน</th>
-                </tr>
-              </thead>
-              <tbody id="trip-table-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ส่วนที่ 3: ประวัติการทำรายการ & พิมพ์เอกสาร -->
-      <section id="sec-history" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-        <div class="flex justify-between items-center border-b pb-3">
-          <div>
-            <h2 class="text-xl font-bold text-blue-900">ประวัติการทำรายการและสถานะอนุมัติ</h2>
-            <p class="text-xs text-slate-500">รายการที่อนุมัติครบ 2 ลำดับแล้ว สามารถกดปุ่ม <b>พิมพ์เอกสาร</b> หรือ <b>ขอยกเลิก (ผ่านผู้ตรวจสอบ)</b> ได้</p>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm border-collapse border">
-            <thead class="bg-slate-100">
+        <div id="trip-sheet-printable" class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-slate-400">
+            <thead class="bg-slate-100 text-slate-900">
               <tr>
-                <th class="border p-2">เลขที่เอกสาร</th>
-                <th class="border p-2">วันที่</th>
-                <th class="border p-2">ประเภทแบบฟอร์ม</th>
-                <th class="border p-2">ผู้ขอเบิก</th>
-                <th class="border p-2 text-right">ยอดเงิน (บาท)</th>
-                <th class="border p-2">สถานะ</th>
-                <th class="border p-2 text-center">จัดการ / พิมพ์</th>
+                <th class="border border-slate-400 p-2 w-28">วันที่</th>
+                <th class="border border-slate-400 p-2 text-left">รายละเอียด (เฉพาะใบแนบค่าพาหนะ)</th>
+                <th class="border border-slate-400 p-2 text-right w-28">เบี้ยเลี้ยง</th>
+                <th class="border border-slate-400 p-2 text-right w-28">ค่าเช่ารถยนต์</th>
+                <th class="border border-slate-400 p-2 text-right w-28">ค่าน้ำมัน</th>
+                <th class="border border-slate-400 p-2 text-right w-32">อื่นๆ (จอดรถ/ตั๋ว/ที่พัก)</th>
+                <th class="border border-slate-400 p-2 text-right w-28">รวมรายวัน</th>
               </tr>
             </thead>
-            <tbody id="history-table-body"></tbody>
+            <tbody id="trip-tbody"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- ส่วนที่ 4: ศูนย์อนุมัติรายการ (หัวหน้าแผนก / ผู้จัดการแผนก / ผู้ตรวจสอบ) -->
-      <section id="sec-approvals" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-        <h2 class="text-xl font-bold text-blue-900 border-b pb-3">ศูนย์พิจารณาอนุมัติเอกสาร</h2>
-        <div id="approval-list-container" class="space-y-4"></div>
+      <!-- ==================== SECTION 3: ประวัติรายการ & พิมพ์เอกสาร ==================== -->
+      <section id="sec-history" class="app-section hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+          <h3 class="text-lg font-bold text-slate-900">ประวัติรายการเบิกค่าใช้จ่ายทั้งหมด</h3>
+          <button type="button" onclick="syncFromGoogleSheets(true)" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+            🔄 รีเฟรชข้อมูลล่าสุด
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse border border-slate-200">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border border-slate-200 p-2.5 text-left">เลขที่เอกสาร</th>
+                <th class="border border-slate-200 p-2.5 text-left">วันที่</th>
+                <th class="border border-slate-200 p-2.5 text-left">ประเภทฟอร์ม</th>
+                <th class="border border-slate-200 p-2.5 text-left">เรื่อง / โครงการ</th>
+                <th class="border border-slate-200 p-2.5 text-left">ผู้ขอเบิก</th>
+                <th class="border border-slate-200 p-2.5 text-right">ยอดเงิน (บาท)</th>
+                <th class="border border-slate-200 p-2.5 text-center">สถานะ</th>
+                <th class="border border-slate-200 p-2.5 text-center">จัดการ / พิมพ์</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
       </section>
 
-      <!-- ส่วนที่ 5: แอดมิน (อนุมัติการสมัครสมาชิก & ตั้งค่าโลโก้บริษัท) -->
-      <section id="sec-admin" class="hidden space-y-6">
-        <!-- อนุมัติการสมัครสมาชิก -->
+      <!-- ==================== SECTION 4: ศูนย์อนุมัติ / ตรวจสอบ ==================== -->
+      <section id="sec-approvals" class="app-section hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <div class="border-b pb-3">
+          <h3 class="text-lg font-bold text-slate-900">ศูนย์อนุมัติรายการ (2 ลำดับขั้น) และผู้ตรวจสอบ</h3>
+          <p class="text-xs text-slate-500">ขั้นที่ 1: หัวหน้าแผนก (บังคับข้อเสนอแนะสำหรับใบเบิกกิจกรรมการตลาด) | ขั้นที่ 2: ผู้จัดการแผนก | ผู้ตรวจสอบ: อนุมัติยกเลิก</p>
+        </div>
+        <div id="approvals-list" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== SECTION 5: แอดมิน (อนุมัติสมัคร + โลโก้ + Google Sheets) ==================== -->
+      <section id="sec-admin" class="app-section hidden space-y-6">
+        <!-- อนุมัติผู้สมัครใช้งาน -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <h2 class="text-xl font-bold text-amber-800 border-b pb-2">⚙️ อนุมัติการสมัครอีเมลและรหัสผ่านเข้าใช้งาน (เฉพาะแอดมิน)</h2>
+          <h3 class="text-lg font-bold text-slate-900 border-b pb-2">👥 จัดการและอนุมัติสิทธิ์ผู้สมัครใช้งาน</h3>
           <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse border">
+            <table class="w-full text-xs border-collapse border border-slate-200">
               <thead class="bg-slate-100">
                 <tr>
-                  <th class="border p-2">ชื่อ-นามสกุล</th>
-                  <th class="border p-2">อีเมล</th>
-                  <th class="border p-2">รหัสผ่าน</th>
-                  <th class="border p-2">ตำแหน่ง</th>
-                  <th class="border p-2">สถานะ</th>
-                  <th class="border p-2 text-center">การอนุมัติ</th>
+                  <th class="border p-2 text-left">ชื่อ - นามสกุล</th>
+                  <th class="border p-2 text-left">อีเมล</th>
+                  <th class="border p-2 text-left">ตำแหน่ง</th>
+                  <th class="border p-2 text-center">สถานะ</th>
+                  <th class="border p-2 text-center">การดำเนินการ</th>
                 </tr>
               </thead>
               <tbody id="admin-users-tbody"></tbody>
@@ -447,79 +466,262 @@
           </div>
         </div>
 
-        <!-- ตั้งค่าโลโก้และชื่อบริษัท -->
+        <!-- ตั้งค่าโลโก้และข้อมูลบริษัท -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <h3 class="text-lg font-bold text-slate-800 border-b pb-2">🏢 ตั้งค่าโลโก้และชื่อบริษัทบนหัวแบบฟอร์ม</h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <h3 class="text-lg font-bold text-slate-900 border-b pb-2">🏢 ตั้งค่าโลโก้และชื่อบริษัทบนหัวเอกสาร</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="block font-semibold mb-1">ชื่อบริษัท (ภาษาไทย)</label>
-              <input id="cfg-comp-th" type="text" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold mb-1">ชื่อบริษัท (ภาษาไทย)</label>
+              <input id="cfg-comp-th" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold mb-1">ชื่อบริษัท (ภาษาอังกฤษ)</label>
-              <input id="cfg-comp-en" type="text" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold mb-1">ชื่อบริษัท (ภาษาอังกฤษ)</label>
+              <input id="cfg-comp-en" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-2">
-              <label class="block font-semibold mb-1">ที่อยู่และเบอร์โทรศัพท์</label>
-              <input id="cfg-comp-addr" type="text" class="w-full border rounded-lg px-3 py-2" />
+            <div>
+              <label class="block text-xs font-bold mb-1">ที่อยู่และเบอร์โทร</label>
+              <input id="cfg-comp-addr" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div class="md:col-span-2">
-              <label class="block font-semibold mb-1">ลิงก์รูปภาพโลโก้ (URL) หรืออัปโหลดไฟล์รูป</label>
-              <div class="flex gap-2">
-                <input id="cfg-comp-logo" type="text" class="flex-1 border rounded-lg px-3 py-2" />
-                <input type="file" accept="image/*" onchange="uploadCompanyLogo(event)" class="border rounded-lg px-2 py-1.5 text-xs" />
-              </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">ลิงก์รูปภาพโลโก้ (URL)</label>
+              <input id="cfg-comp-logo" type="url" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
-          <button onclick="saveCompanyConfig()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2 rounded-lg">
+          <button type="button" onclick="saveCompanyConfig()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-5 py-2 rounded-lg text-sm">
             บันทึกข้อมูลบริษัท
           </button>
         </div>
 
-        <!-- ตั้งค่าเปลี่ยนอีเมลและรหัสผ่านของแอดมิน (เจ้าของลิงก์) -->
+        <!-- เปลี่ยนรหัสผ่านแอดมิน -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-amber-300 space-y-4">
-          <h3 class="text-lg font-bold text-amber-900 border-b pb-2">🔐 เปลี่ยนอีเมลและรหัสผ่านของแอดมิน (เจ้าของลิงก์)</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <h3 class="text-lg font-bold text-amber-900 border-b pb-2">🔐 เปลี่ยนอีเมลและรหัสผ่านแอดมิน (เจ้าของลิงก์)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="block font-semibold mb-1">ชื่อแอดมิน</label>
-              <input id="cfg-admin-name" type="text" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold mb-1">ชื่อแอดมิน</label>
+              <input id="cfg-admin-name" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold mb-1">อีเมลแอดมิน</label>
-              <input id="cfg-admin-email" type="email" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold mb-1">อีเมลแอดมิน</label>
+              <input id="cfg-admin-email" type="email" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold mb-1">รหัสผ่านใหม่</label>
-              <input id="cfg-admin-pass" type="text" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold mb-1">รหัสผ่านใหม่</label>
+              <input id="cfg-admin-pass" type="text" class="w-full border rounded-lg px-3 py-2 text-sm" />
             </div>
           </div>
-          <button onclick="saveAdminAccount()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2 rounded-lg">
+          <button type="button" onclick="saveAdminAccount()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2 rounded-lg text-sm">
             อัปเดตบัญชีแอดมิน
           </button>
         </div>
-      </section>
 
+        <!-- ตั้งค่าเชื่อมต่อ Google Sheets (ใช้งานข้ามเครื่อง 10+ คน) -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-400 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+            <h3 class="text-lg font-bold text-emerald-900">📊 เชื่อมต่อ Google Sheets เป็นฐานข้อมูลออนไลน์ (ข้ามเครื่อง 10+ คน)</h3>
+            <button type="button" onclick="copyAppsScriptCode()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+              📋 คัดลอกโค้ด Apps Script
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">
+            วางลิงก์ <b>Web App URL</b> จาก Google Apps Script ด้านล่างนี้ แล้วกดบันทึก ข้อมูลการสมัครสมาชิก ใบเบิก และสถานะอนุมัติของทุกคนจะถูกเก็บใน Google Sheets และซิงก์หากันข้ามเครื่องทันที
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="cfg-gsheet-url" type="url" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
+            <button type="button" onclick="saveGoogleSheetUrl()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 rounded-lg text-sm shrink-0">
+              🔗 เชื่อมต่อและซิงก์ทันที
+            </button>
+          </div>
+          <textarea id="apps-script-template" readonly class="hidden">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DB_STORE') || ss.insertSheet('DB_STORE');
+  var val = sheet.getRange('A1').getValue();
+  if (!val) val = JSON.stringify({ users: [], expenses: [], companyInfo: null });
+  return ContentService.createTextOutput(val).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('DB_STORE') || ss.insertSheet('DB_STORE');
+  var payload = JSON.parse(e.postData.contents);
+  sheet.getRange('A1').setValue(JSON.stringify(payload));
+  updateReadableSheets(ss, payload);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function updateReadableSheets(ss, data) {
+  var uSheet = ss.getSheetByName('Users') || ss.insertSheet('Users');
+  uSheet.clear();
+  uSheet.appendRow(['ชื่อ-นามสกุล', 'อีเมล', 'ตำแหน่ง', 'สถานะ']);
+  (data.users || []).forEach(function(u) {
+    uSheet.appendRow([u.name, u.email, u.role, u.status]);
+  });
+
+  var eSheet = ss.getSheetByName('Expenses') || ss.insertSheet('Expenses');
+  eSheet.clear();
+  eSheet.appendRow(['เลขที่เอกสาร', 'วันที่', 'ประเภทฟอร์ม', 'เรื่อง/โครงการ', 'ผู้ขอเบิก', 'ยอดเงิน (บาท)', 'สถานะ']);
+  (data.expenses || []).forEach(function(d) {
+    eSheet.appendRow([d.id, d.date, d.formLabel, d.title, d.requesterName, d.totalAmount, d.status]);
+  });
+}</textarea>
+        </div>
+      </section>
     </main>
   </div>
 
+  <!-- หน้าต่าง Modal ข้อความแจ้งเตือน / กรอกเหตุผล (แทน alert/prompt) -->
+  <div id="sys-dialog-modal" class="hidden fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4 border border-slate-200">
+      <h3 id="sys-dialog-title" class="text-lg font-bold text-slate-900">แจ้งเตือน</h3>
+      <p id="sys-dialog-msg" class="text-sm text-slate-700 whitespace-pre-line"></p>
+      <input id="sys-dialog-input" type="text" class="hidden w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="sys-dialog-cancel" type="button" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2 rounded-lg text-sm">ยกเลิก</button>
+        <button id="sys-dialog-ok" type="button" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2 rounded-lg text-sm">ตกลง</button>
+      </div>
+    </div>
+  </div>
+
   <!-- หน้าต่าง Modal แสดงตัวอย่างเอกสารก่อนพิมพ์ -->
-  <div id="doc-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="p-4 bg-slate-800 text-white flex justify-between items-center">
-        <span class="font-bold">ตัวอย่างเอกสารแบบฟอร์มมาตรฐาน</span>
+  <div id="doc-preview-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-slate-900 text-white px-5 py-3 flex justify-between items-center no-print">
+        <span class="font-bold text-sm">ตัวอย่างเอกสารก่อนพิมพ์ (A4)</span>
         <div class="flex gap-2">
-          <button id="modal-print-btn" onclick="printModalDocument()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-1.5 rounded-lg text-sm">
+          <button type="button" onclick="printCurrentModalDoc()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs">
             🖨️ สั่งพิมพ์ / บันทึก PDF
           </button>
-          <button onclick="closeDocModal()" class="bg-slate-600 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-sm">ปิด</button>
+          <button type="button" onclick="closeDocModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg text-xs">
+            ปิดหน้าต่าง
+          </button>
         </div>
       </div>
-      <div id="modal-doc-content" class="p-6 overflow-y-auto bg-white"></div>
+      <div id="doc-preview-body" class="p-6 md:p-8 max-h-[80vh] overflow-y-auto bg-white text-slate-900"></div>
     </div>
   </div>
 
   <script>
-    // ==================== ฐานข้อมูลเริ่มต้น (เก็บใน localStorage) ====================
+    // ==================== 0. กล่องแจ้งเตือนและกล่องกรอกข้อความมาตรฐาน ====================
+    function showNotice(msg, title = 'แจ้งเตือนระบบ') {
+      const modal = document.getElementById('sys-dialog-modal');
+      document.getElementById('sys-dialog-title').textContent = title;
+      document.getElementById('sys-dialog-msg').textContent = msg;
+      document.getElementById('sys-dialog-input').classList.add('hidden');
+      document.getElementById('sys-dialog-cancel').classList.add('hidden');
+      const okBtn = document.getElementById('sys-dialog-ok');
+      okBtn.onclick = () => modal.classList.add('hidden');
+      modal.classList.remove('hidden');
+    }
+
+    function showInputPrompt(msg, title, callback) {
+      const modal = document.getElementById('sys-dialog-modal');
+      const inp = document.getElementById('sys-dialog-input');
+      const cancelBtn = document.getElementById('sys-dialog-cancel');
+      const okBtn = document.getElementById('sys-dialog-ok');
+      document.getElementById('sys-dialog-title').textContent = title;
+      document.getElementById('sys-dialog-msg').textContent = msg;
+      inp.value = '';
+      inp.classList.remove('hidden');
+      cancelBtn.classList.remove('hidden');
+      cancelBtn.onclick = () => modal.classList.add('hidden');
+      okBtn.onclick = () => {
+        const val = inp.value.trim();
+        modal.classList.add('hidden');
+        callback(val);
+      };
+      modal.classList.remove('hidden');
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    // ==================== 1. การเชื่อมต่อ Google Sheets (ฐานข้อมูลออนไลน์ข้ามเครื่อง) ====================
+    // นำ Web App URL จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่าง เพื่อให้ทุกเครื่องเชื่อมต่ออัตโนมัติทันที
+    const EMBEDDED_GOOGLE_SHEET_URL = "";
+
+    let googleSheetUrl = EMBEDDED_GOOGLE_SHEET_URL || localStorage.getItem('exp_gsheet_url_v1') || '';
+
+    function updateCloudBadge(statusText, colorClass) {
+      const el = document.getElementById('cloud-status-badge');
+      if (el) {
+        el.textContent = statusText;
+        el.className = `text-[11px] mt-0.5 ${colorClass}`;
+      }
+    }
+
+    async function syncFromGoogleSheets(showFeedback = false) {
+      if (!googleSheetUrl) {
+        updateCloudBadge('⚪ โหมดออฟไลน์ (ยังไม่ต่อ Google Sheets)', 'text-amber-300');
+        return;
+      }
+      try {
+        updateCloudBadge('🔄 กำลังซิงก์ Google Sheets...', 'text-sky-300');
+        const res = await fetch(googleSheetUrl + '?t=' + Date.now());
+        const data = await res.json();
+        if (data && Array.isArray(data.users) && data.users.length > 0) {
+          users = data.users;
+          localStorage.setItem('exp_users_v2', JSON.stringify(users));
+        }
+        if (data && Array.isArray(data.expenses)) {
+          expenses = data.expenses;
+          localStorage.setItem('exp_docs_v2', JSON.stringify(expenses));
+        }
+        if (data && data.companyInfo) {
+          companyInfo = data.companyInfo;
+          localStorage.setItem('exp_company_v1', JSON.stringify(companyInfo));
+          applyCompanyBranding();
+        }
+        updateBadges();
+        refreshCurrentView();
+        updateCloudBadge('🟢 เชื่อมต่อ Google Sheets ออนไลน์แล้ว', 'text-emerald-300');
+        if (showFeedback) showNotice('ดึงข้อมูลล่าสุดจาก Google Sheets เรียบร้อยแล้ว', 'ซิงก์ข้อมูลสำเร็จ');
+      } catch (err) {
+        updateCloudBadge('🔴 เชื่อมต่อ Google Sheets ขัดข้อง', 'text-rose-300');
+        if (showFeedback) showNotice('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบลิงก์ Web App URL และการตั้งค่าสิทธิ์ Anyone', 'เกิดข้อผิดพลาด');
+      }
+    }
+
+    async function pushToGoogleSheets() {
+      if (!googleSheetUrl) return;
+      try {
+        updateCloudBadge('☁️ กำลังบันทึกขึ้น Google Sheets...', 'text-sky-300');
+        await fetch(googleSheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ users, expenses, companyInfo })
+        });
+        updateCloudBadge('🟢 บันทึกลง Google Sheets เรียบร้อย', 'text-emerald-300');
+      } catch (err) {
+        updateCloudBadge('🔴 บันทึกขึ้น Google Sheets ไม่สำเร็จ', 'text-rose-300');
+      }
+    }
+
+    function refreshCurrentView() {
+      if (!currentUser) return;
+      if (!document.getElementById('sec-trip').classList.contains('hidden')) renderTripSheet();
+      if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistoryTable();
+      if (!document.getElementById('sec-approvals').classList.contains('hidden')) renderApprovals();
+      if (!document.getElementById('sec-admin').classList.contains('hidden')) renderAdminPanel();
+    }
+
+    function saveGoogleSheetUrl() {
+      const url = document.getElementById('cfg-gsheet-url').value.trim();
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        return showNotice('กรุณาวางลิงก์ Google Apps Script Web App URL ที่ขึ้นต้นด้วย https://script.google.com/...', 'ลิงก์ไม่ถูกต้อง');
+      }
+      googleSheetUrl = url;
+      localStorage.setItem('exp_gsheet_url_v1', url);
+      pushToGoogleSheets().then(() => syncFromGoogleSheets(true));
+    }
+
+    function copyAppsScriptCode() {
+      const ta = document.getElementById('apps-script-template');
+      ta.classList.remove('hidden');
+      ta.select();
+      document.execCommand('copy');
+      ta.classList.add('hidden');
+      showNotice('คัดลอกโค้ด Google Apps Script เรียบร้อยแล้ว นำไปวางในหน้า Extensions > Apps Script ของ Google Sheets ได้เลยครับ', 'คัดลอกสำเร็จ');
+    }
+
+    // ==================== 2. ฐานข้อมูลเริ่มต้น ====================
     const DEFAULT_COMPANY = {
       nameTh: 'บริษัท ตัวอย่าง การตลาดและบริการ จำกัด',
       nameEn: 'SAMPLE MARKETING & SERVICES CO., LTD.',
@@ -543,36 +745,53 @@
       localStorage.setItem('exp_users_v2', JSON.stringify(users));
       localStorage.setItem('exp_docs_v2', JSON.stringify(expenses));
       updateBadges();
+      pushToGoogleSheets();
     }
 
-    // ==================== ระบบเข้าสู่ระบบ & สมัครสมาชิก ====================
     function applyCompanyBranding() {
       document.getElementById('auth-company-logo').src = companyInfo.logo;
       document.getElementById('auth-company-name').textContent = companyInfo.nameTh;
       document.getElementById('nav-company-logo').src = companyInfo.logo;
       document.getElementById('nav-company-name').textContent = companyInfo.nameTh;
+      document.getElementById('hdr-company-logo').src = companyInfo.logo;
+      document.getElementById('hdr-company-name-th').textContent = companyInfo.nameTh;
+      document.getElementById('hdr-company-name-en').textContent = companyInfo.nameEn;
+      document.getElementById('hdr-company-address').textContent = companyInfo.address;
     }
 
+    function getRoleName(role) {
+      const map = {
+        admin: 'แอดมิน (ผู้ดูแลระบบ)',
+        user: 'พนักงานทั่วไป',
+        head: 'หัวหน้าแผนก (อนุมัติขั้น 1)',
+        manager: 'ผู้จัดการแผนก (อนุมัติขั้น 2)',
+        auditor: 'ผู้ตรวจสอบ (Auditor)'
+      };
+      return map[role] || role;
+    }
+
+    // ==================== 3. ระบบเข้าสู่ระบบ & สมัครสมาชิก ====================
     function switchAuthTab(tab) {
       const isLogin = tab === 'login';
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
       document.getElementById('form-register').classList.toggle('hidden', isLogin);
-      document.getElementById('tab-btn-login').className = isLogin
-        ? 'flex-1 py-3 font-bold text-blue-700 border-b-2 border-blue-700 bg-white'
-        : 'flex-1 py-3 font-semibold text-slate-500 hover:text-blue-700';
-      document.getElementById('tab-btn-register').className = !isLogin
-        ? 'flex-1 py-3 font-bold text-blue-700 border-b-2 border-blue-700 bg-white'
-        : 'flex-1 py-3 font-semibold text-slate-500 hover:text-blue-700';
+      document.getElementById('tab-login').className = isLogin
+        ? 'flex-1 py-3 font-bold text-sm text-blue-800 border-b-2 border-blue-800 bg-blue-50/50'
+        : 'flex-1 py-3 font-bold text-sm text-slate-500 hover:text-slate-800';
+      document.getElementById('tab-register').className = !isLogin
+        ? 'flex-1 py-3 font-bold text-sm text-emerald-700 border-b-2 border-emerald-700 bg-emerald-50/50'
+        : 'flex-1 py-3 font-bold text-sm text-slate-500 hover:text-slate-800';
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
+      if (googleSheetUrl) await syncFromGoogleSheets(false);
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass = document.getElementById('login-pass').value.trim();
       const user = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
-      if (!user) return alert('อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือยังไม่ได้สมัครสมาชิก');
-      if (user.status === 'PENDING') return alert('บัญชีของคุณอยู่ระหว่างรอการอนุมัติจาก แอดมิน (เจ้าของลิงก์)');
-      if (user.status === 'REJECTED') return alert('คำขอสมัครของคุณถูกปฏิเสธโดยแอดมิน');
+      if (!user) return showNotice('อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือยังไม่ได้สมัครสมาชิก', 'เข้าสู่ระบบไม่สำเร็จ');
+      if (user.status === 'PENDING') return showNotice('บัญชีของคุณอยู่ระหว่างรอการอนุมัติจาก แอดมิน (เจ้าของลิงก์)', 'รอการอนุมัติ');
+      if (user.status === 'REJECTED') return showNotice('คำขอสมัครของคุณถูกปฏิเสธโดยแอดมิน', 'ถูกปฏิเสธสิทธิ์');
       startSession(user);
     }
 
@@ -593,94 +812,72 @@
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
+      if (googleSheetUrl) await syncFromGoogleSheets(false);
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const pass = document.getElementById('reg-pass').value.trim();
       const role = document.getElementById('reg-role').value;
 
       if (users.some(u => u.email.toLowerCase() === email)) {
-        return alert('อีเมลนี้ถูกลงทะเบียนไว้แล้ว');
+        return showNotice('อีเมลนี้ถูกลงทะเบียนไว้แล้ว', 'อีเมลซ้ำ');
       }
       users.push({ email, pass, name, role, status: 'PENDING' });
       saveAllData();
       e.target.reset();
-      alert('ส่งคำขอสมัครเรียบร้อยแล้ว! กรุณารอแอดมินอนุมัติก่อนเข้าสู่ระบบ');
+      showNotice('ส่งคำขอสมัครเรียบร้อยแล้ว! กรุณารอแอดมินอนุมัติก่อนเข้าสู่ระบบ', 'สมัครสมาชิกสำเร็จ');
       switchAuthTab('login');
     }
 
-    function getRoleName(role) {
-      const map = { user: 'พนักงานทั่วไป', head: 'หัวหน้าแผนก', manager: 'ผู้จัดการแผนก', auditor: 'ผู้ตรวจสอบ', admin: 'แอดมิน' };
-      return map[role] || role;
+    // ==================== 4. การสลับหน้าเมนูและแบบฟอร์ม ====================
+    function showSection(sectionId) {
+      document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(sectionId).classList.remove('hidden');
+      if (sectionId === 'sec-trip') renderTripSheet();
+      if (sectionId === 'sec-history') renderHistoryTable();
+      if (sectionId === 'sec-approvals') renderApprovals();
+      if (sectionId === 'sec-admin') renderAdminPanel();
     }
 
-    // ==================== การนำทางและตัวนับแจ้งเตือน ====================
-    function showSection(secId) {
-      ['sec-forms', 'sec-trip', 'sec-history', 'sec-approvals', 'sec-admin'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+    function selectExpenseForm(type) {
+      document.querySelectorAll('.form-selector-btn').forEach(btn => {
+        btn.className = 'form-selector-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs text-left';
       });
-      document.getElementById(secId).classList.remove('hidden');
-
-      if (secId === 'sec-trip') renderTripSheet();
-      if (secId === 'sec-history') renderHistoryTable();
-      if (secId === 'sec-approvals') renderApprovals();
-      if (secId === 'sec-admin') renderAdminPanel();
-    }
-
-    function updateBadges() {
-      const pendingUsers = users.filter(u => u.status === 'PENDING').length;
-      document.getElementById('badge-pending-users').textContent = pendingUsers;
-
-      let pendingDocs = 0;
-      if (currentUser) {
-        pendingDocs = expenses.filter(d => {
-          if (currentUser.role === 'head') return d.status === 'PENDING_HEAD';
-          if (currentUser.role === 'manager') return d.status === 'PENDING_MGR';
-          if (currentUser.role === 'auditor') return d.status === 'CANCEL_REQUESTED';
-          if (currentUser.role === 'admin') return ['PENDING_HEAD', 'PENDING_MGR', 'CANCEL_REQUESTED'].includes(d.status);
-          return false;
-        }).length;
+      const activeBtn = document.getElementById('btn-form-' + type);
+      if (activeBtn) {
+        activeBtn.className = 'form-selector-btn p-3 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-bold text-xs text-left shadow-sm';
       }
-      document.getElementById('badge-pending-docs').textContent = pendingDocs;
+
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.add('hidden'));
+      if (type === 'general') {
+        document.getElementById('panel-form-general').classList.remove('hidden');
+      } else if (type === 'entertainment') {
+        document.getElementById('panel-form-entertainment').classList.remove('hidden');
+      } else if (type === 'marketing_advance' || type === 'marketing_support') {
+        currentMarketingSubType = type;
+        document.getElementById('mkt-form-heading').textContent = type === 'marketing_advance'
+          ? 'ใบเบิกกิจกรรมการตลาด (เบิก Advance)'
+          : 'ใบเบิกกิจกรรมการตลาด (สนับสนุนกิจกรรมการตลาด)';
+        document.getElementById('panel-form-marketing').classList.remove('hidden');
+      } else if (type === 'marketing_clear') {
+        populateApprovedAdvances();
+        document.getElementById('panel-form-clear').classList.remove('hidden');
+      }
     }
 
-    // ==================== จัดการฟอร์มทั้ง 5 ประเภท ====================
     function initDefaultDates() {
       const today = new Date().toISOString().split('T')[0];
       ['gen-date', 'veh-date', 'ent-date', 'mkt-date', 'clr-date'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.value = today;
+        if (el && !el.value) el.value = today;
       });
-      const tbody = document.getElementById('gen-items-tbody');
-      if (tbody && tbody.children.length === 0) addGeneralItemRow();
-    }
-
-    function selectFormType(type) {
-      document.querySelectorAll('.ft-btn').forEach(b => {
-        b.className = 'ft-btn p-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 font-semibold text-left';
-      });
-      const activeBtn = document.getElementById('btn-ft-' + type);
-      if (activeBtn) activeBtn.className = 'ft-btn p-2.5 rounded-lg border-2 border-blue-600 bg-blue-50 font-bold text-blue-800 text-left';
-
-      document.querySelectorAll('.form-panel').forEach(p => p.classList.add('hidden'));
-      if (type === 'general') document.getElementById('panel-general').classList.remove('hidden');
-      if (type === 'entertainment') document.getElementById('panel-entertainment').classList.remove('hidden');
-      if (type === 'marketing_advance' || type === 'marketing_support') {
-        currentMarketingSubType = type;
-        document.getElementById('mkt-form-title').textContent =
-          type === 'marketing_advance'
-            ? 'ฟอร์มที่ 3: ใบเบิกกิจกรรมการตลาด (เบิก Advance)'
-            : 'ฟอร์มที่ 5: ใบเบิกกิจกรรมการตลาด (สนับสนุนกิจกรรมการตลาด)';
-        document.getElementById('panel-marketing').classList.remove('hidden');
-      }
-      if (type === 'marketing_clear') {
-        populateAdvanceSelect();
-        document.getElementById('panel-clear').classList.remove('hidden');
+      if (document.getElementById('gen-items-tbody').children.length === 0) {
+        addGeneralItemRow();
       }
     }
 
-    // --- ฟอร์ม 1: ใบแนบค่าพาหนะ + ใบเบิก ---
+    // ==================== 5. ฟอร์มที่ 1: ใบเบิกค่าใช้จ่ายเดินทางและทั่วไป + ใบแนบค่าพาหนะ ====================
     function addVehicleItem() {
       const date = document.getElementById('veh-date').value;
       const plate = document.getElementById('veh-plate').value.trim();
@@ -688,77 +885,78 @@
       const amount = Number(document.getElementById('veh-amount').value || 0);
 
       if (!date || !plate || !route || amount <= 0) {
-        return alert('กรุณากรอกวันที่ ทะเบียนรถ เส้นทาง และค่าเช่ารถยนต์ให้ครบถ้วน');
+        return showNotice('กรุณากรอกวันที่ ทะเบียนรถ เส้นทาง และค่าเช่ารถยนต์ให้ครบถ้วน', 'ข้อมูลไม่ครบ');
       }
       tempVehicleItems.push({ date, plate, route, amount });
       document.getElementById('veh-plate').value = '';
       document.getElementById('veh-route').value = '';
       document.getElementById('veh-amount').value = '';
       renderTempVehicleItems();
-      recalcGeneralTotal();
+      recalcGeneralGrandTotal();
     }
 
-    function removeTempVehicleItem(idx) {
+    function removeVehicleItem(idx) {
       tempVehicleItems.splice(idx, 1);
       renderTempVehicleItems();
-      recalcGeneralTotal();
+      recalcGeneralGrandTotal();
     }
 
     function renderTempVehicleItems() {
-      const box = document.getElementById('veh-list-preview');
+      const tbody = document.getElementById('veh-items-tbody');
       if (tempVehicleItems.length === 0) {
-        box.innerHTML = '<div class="text-slate-400 text-xs italic">ยังไม่มีรายการในใบแนบใบเบิกค่าพาหนะ</div>';
+        tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">ยังไม่มีรายการใบแนบค่าพาหนะ</td></tr>';
         return;
       }
-      box.innerHTML = tempVehicleItems.map((v, i) => `
-        <div class="flex justify-between items-center bg-white border border-sky-200 px-3 py-1.5 rounded">
-          <span><b>${v.date}</b> | ทะเบียน ${v.plate} | ${v.route}</span>
-          <div class="flex items-center gap-3">
-            <span class="font-bold text-sky-800">${v.amount.toLocaleString()} บาท</span>
-            <button type="button" onclick="removeTempVehicleItem(${i})" class="text-rose-600 font-bold">✕</button>
-          </div>
-        </div>
+      tbody.innerHTML = tempVehicleItems.map((v, i) => `
+        <tr class="border-t border-amber-100">
+          <td class="p-2">${v.date}</td>
+          <td class="p-2 font-semibold">${v.plate}</td>
+          <td class="p-2">${v.route}</td>
+          <td class="p-2 text-right font-bold">${v.amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="p-2 text-center">
+            <button type="button" onclick="removeVehicleItem(${i})" class="text-rose-600 hover:underline font-bold">ลบ</button>
+          </td>
+        </tr>
       `).join('');
     }
 
-    function addGeneralItemRow(preset = null) {
+    function addGeneralItemRow() {
       const today = new Date().toISOString().split('T')[0];
       const tbody = document.getElementById('gen-items-tbody');
       const tr = document.createElement('tr');
+      tr.className = 'border-t border-slate-200';
       tr.innerHTML = `
-        <td class="border p-1.5"><input type="date" value="${preset ? preset.date : today}" class="row-date w-full border rounded px-2 py-1" /></td>
-        <td class="border p-1.5">
-          <select class="row-cat w-full border rounded px-2 py-1">
+        <td class="p-2"><input type="date" value="${today}" class="row-date w-full border rounded px-2 py-1" /></td>
+        <td class="p-2">
+          <select class="row-cat w-full border rounded px-2 py-1 bg-white">
             <option value="เบี้ยเลี้ยง">เบี้ยเลี้ยง</option>
             <option value="ค่าเช่ารถยนต์">ค่าเช่ารถยนต์</option>
-            <option value="ค่าจอดรถ">ค่าจอดรถ</option>
             <option value="ค่าน้ำมัน">ค่าน้ำมัน</option>
+            <option value="ค่าจอดรถ">ค่าจอดรถ</option>
             <option value="ค่าตั๋วเครื่องบิน/ที่พัก">ค่าตั๋วเครื่องบิน/ที่พัก</option>
-            <option value="อื่นๆ">อื่นๆ (ระบุในรายละเอียด)</option>
+            <option value="อื่นๆ">อื่นๆ</option>
           </select>
         </td>
-        <td class="border p-1.5"><input type="text" value="${preset ? preset.desc : ''}" placeholder="ระบุรายละเอียด..." class="row-desc w-full border rounded px-2 py-1" /></td>
-        <td class="border p-1.5"><input type="number" value="${preset ? preset.amount : ''}" oninput="recalcGeneralTotal()" placeholder="0" class="row-amt w-full border rounded px-2 py-1 text-right" /></td>
-        <td class="border p-1.5 text-center"><button type="button" onclick="this.closest('tr').remove(); recalcGeneralTotal();" class="text-rose-600 font-bold">✕</button></td>
+        <td class="p-2"><input type="text" placeholder="ระบุรายละเอียดค่าใช้จ่าย" class="row-desc w-full border rounded px-2 py-1" /></td>
+        <td class="p-2"><input type="number" min="0" step="0.01" placeholder="0.00" oninput="recalcGeneralGrandTotal()" class="row-amt w-full border rounded px-2 py-1 text-right" /></td>
+        <td class="p-2 text-center"><button type="button" onclick="this.closest('tr').remove(); recalcGeneralGrandTotal();" class="text-rose-600 font-bold">✕</button></td>
       `;
-      if (preset) tr.querySelector('.row-cat').value = preset.category;
       tbody.appendChild(tr);
-      recalcGeneralTotal();
     }
 
-    function recalcGeneralTotal() {
+    function recalcGeneralGrandTotal() {
       const vehSum = tempVehicleItems.reduce((s, v) => s + Number(v.amount || 0), 0);
-      let rowSum = 0;
+      let itemsSum = 0;
       document.querySelectorAll('#gen-items-tbody .row-amt').forEach(inp => {
-        rowSum += Number(inp.value || 0);
+        itemsSum += Number(inp.value || 0);
       });
-      document.getElementById('gen-grand-total').textContent = (vehSum + rowSum).toLocaleString('th-TH', { minimumFractionDigits: 2 });
+      document.getElementById('gen-grand-total').textContent = (vehSum + itemsSum).toLocaleString('th-TH', { minimumFractionDigits: 2 });
     }
 
     function submitGeneralForm() {
       const title = document.getElementById('gen-title').value.trim();
       const date = document.getElementById('gen-date').value;
-      if (!title) return alert('กรุณาระบุวัตถุประสงค์ / ชื่อทริปการเดินทาง');
+      if (!title) return showNotice('กรุณาระบุวัตถุประสงค์ / ชื่อทริปการเดินทาง', 'ข้อมูลไม่ครบ');
 
       const items = [];
       document.querySelectorAll('#gen-items-tbody tr').forEach(tr => {
@@ -770,7 +968,7 @@
       });
 
       if (tempVehicleItems.length === 0 && items.length === 0) {
-        return alert('กรุณากรอกรายการค่าใช้จ่ายอย่างน้อย 1 รายการ');
+        return showNotice('กรุณากรอกรายการค่าใช้จ่ายอย่างน้อย 1 รายการ', 'ข้อมูลไม่ครบ');
       }
 
       const totalAmount = tempVehicleItems.reduce((s, v) => s + v.amount, 0) + items.reduce((s, i) => s + i.amount, 0);
@@ -795,27 +993,12 @@
       document.getElementById('gen-title').value = '';
       document.getElementById('gen-items-tbody').innerHTML = '';
       addGeneralItemRow();
-      alert('บันทึกใบเบิกเรียบร้อยแล้ว! ส่งไปยังหัวหน้าแผนกเพื่ออนุมัติลำดับที่ 1');
+      recalcGeneralGrandTotal();
+      showNotice('บันทึกใบเบิกเรียบร้อยแล้ว! ส่งไปยังหัวหน้าแผนกเพื่ออนุมัติลำดับที่ 1', 'บันทึกสำเร็จ');
       openDocModal(newDoc.id);
     }
 
-    function demoFillAndSubmitGeneral() {
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('gen-title').value = 'เดินทางพบลูกค้าและสำรวจตลาด จ.ชลบุรี (ตัวอย่าง)';
-      tempVehicleItems = [
-        { date: today, plate: 'กข-8899 กทม.', route: 'สำนักงานใหญ่ กทม. - นิคมอมตะซิตี้ จ.ชลบุรี', amount: 1800 }
-      ];
-      renderTempVehicleItems();
-      const tbody = document.getElementById('gen-items-tbody');
-      tbody.innerHTML = '';
-      addGeneralItemRow({ date: today, category: 'เบี้ยเลี้ยง', desc: 'เบี้ยเลี้ยงปฏิบัติงานต่างจังหวัด', amount: 450 });
-      addGeneralItemRow({ date: today, category: 'ค่าน้ำมัน', desc: 'เติมน้ำมันเดินทางไป-กลับ', amount: 850 });
-      addGeneralItemRow({ date: today, category: 'ค่าจอดรถ', desc: 'ค่าจอดรถอาคารลูกค้า', amount: 120 });
-      addGeneralItemRow({ date: today, category: 'ค่าตั๋วเครื่องบิน/ที่พัก', desc: 'ค่าที่พักโรงแรม 1 คืน', amount: 1650 });
-      submitGeneralForm();
-    }
-
-    // --- ฟอร์ม 2: ใบเบิกค่ารับรอง ---
+    // ==================== 6. ฟอร์มที่ 2, 3, 4, 5 ====================
     function submitEntertainmentForm() {
       const date = document.getElementById('ent-date').value;
       const amount = Number(document.getElementById('ent-amount').value || 0);
@@ -824,7 +1007,7 @@
       const detail = document.getElementById('ent-detail').value.trim();
 
       if (!date || amount <= 0 || !hospitalName || !doctorName || !detail) {
-        return alert('กรุณากรอกข้อมูลให้ครบทุกช่อง รวมถึงชื่อโรงพยาบาลและชื่อแพทย์');
+        return showNotice('กรุณากรอกข้อมูลให้ครบทุกช่อง รวมถึงชื่อโรงพยาบาลและชื่อแพทย์', 'ข้อมูลไม่ครบ');
       }
 
       expenses.unshift({
@@ -842,11 +1025,14 @@
         status: 'PENDING_HEAD'
       });
       saveAllData();
-      alert('บันทึกใบเบิกค่ารับรองเรียบร้อยแล้ว!');
+      document.getElementById('ent-amount').value = '';
+      document.getElementById('ent-hospital').value = '';
+      document.getElementById('ent-doctor').value = '';
+      document.getElementById('ent-detail').value = '';
+      showNotice('บันทึกใบเบิกค่ารับรองเรียบร้อยแล้ว!', 'บันทึกสำเร็จ');
       showSection('sec-history');
     }
 
-    // --- ฟอร์ม 3 & 5: ใบเบิกกิจกรรมการตลาด ---
     function submitMarketingForm() {
       const date = document.getElementById('mkt-date').value;
       const project = document.getElementById('mkt-project').value.trim();
@@ -858,7 +1044,7 @@
       const requesterComment = document.getElementById('mkt-comment').value.trim();
 
       if (!date || !project || !target || amount <= 0 || salesCurrentYear === '' || salesLastYear === '' || !detail || !requesterComment) {
-        return alert('ใบเบิกกิจกรรมการตลาด บังคับกรอกให้ครบทุกหัวข้อ (รวมยอดขายปีปัจจุบัน ยอดขายปีที่แล้ว และความเห็นข้อเสนอแนะ)');
+        return showNotice('ใบเบิกกิจกรรมการตลาด บังคับกรอกให้ครบทุกหัวข้อ (รวมยอดขายปีปัจจุบัน ยอดขายปีที่แล้ว และความเห็นข้อเสนอแนะ)', 'ข้อมูลไม่ครบ');
       }
 
       expenses.unshift({
@@ -882,44 +1068,46 @@
         status: 'PENDING_HEAD'
       });
       saveAllData();
-      alert('บันทึกใบเบิกกิจกรรมการตลาดเรียบร้อยแล้ว!');
+      ['mkt-project', 'mkt-target', 'mkt-amount', 'mkt-sales-curr', 'mkt-sales-last', 'mkt-detail', 'mkt-comment'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      showNotice('บันทึกใบเบิกกิจกรรมการตลาดเรียบร้อยแล้ว!', 'บันทึกสำเร็จ');
       showSection('sec-history');
     }
 
-    // --- ฟอร์ม 4: ใบเคลียร์เงินสนับสนุน ---
-    function populateAdvanceSelect() {
+    function populateApprovedAdvances() {
       const sel = document.getElementById('clr-advance-select');
-      const available = expenses.filter(d =>
+      const list = expenses.filter(d =>
         d.formType === 'marketing_advance' &&
         d.status === 'APPROVED' &&
         !d.isCleared &&
         (currentUser.role === 'admin' || d.requesterEmail === currentUser.email)
       );
-      if (available.length === 0) {
+      if (list.length === 0) {
         sel.innerHTML = '<option value="">-- ไม่มีรายการเบิก Advance ที่อนุมัติแล้วและรอเคลียร์ --</option>';
-        document.getElementById('clr-adv-amount').value = '';
+      } else {
+        sel.innerHTML = list.map(d => `<option value="${d.id}">${d.id} | ${d.title} (เบิกไว้ ${d.totalAmount.toLocaleString()} บ.)</option>`).join('');
+      }
+      updateClearAdvanceCalc();
+    }
+
+    function updateClearAdvanceCalc() {
+      const advId = document.getElementById('clr-advance-select').value;
+      const actual = Number(document.getElementById('clr-actual-amount').value || 0);
+      const advDoc = expenses.find(d => d.id === advId);
+      const diffEl = document.getElementById('clr-diff-text');
+      if (!advDoc) {
+        diffEl.textContent = '-';
         return;
       }
-      sel.innerHTML = '<option value="">-- เลือกรายการเบิก Advance --</option>' +
-        available.map(a => `<option value="${a.id}">${a.id} : ${a.title} (ยอดเบิก ${a.totalAmount.toLocaleString()} บาท)</option>`).join('');
-    }
-
-    function onSelectAdvanceToClear() {
-      const id = document.getElementById('clr-advance-select').value;
-      const adv = expenses.find(d => d.id === id);
-      document.getElementById('clr-adv-amount').value = adv ? adv.totalAmount : '';
-      calcClearDiff();
-    }
-
-    function calcClearDiff() {
-      const adv = Number(document.getElementById('clr-adv-amount').value || 0);
-      const act = Number(document.getElementById('clr-actual-amount').value || 0);
-      const diff = adv - act;
-      const box = document.getElementById('clr-diff-text');
-      if (!adv) { box.textContent = '-'; return; }
-      if (diff > 0) box.textContent = `คืนเงินบริษัท ${diff.toLocaleString()} บาท`;
-      else if (diff < 0) box.textContent = `เบิกเงินเพิ่ม ${Math.abs(diff).toLocaleString()} บาท`;
-      else box.textContent = 'พอดีกับยอดเบิก Advance (0 บาท)';
+      const diff = advDoc.totalAmount - actual;
+      if (diff > 0) {
+        diffEl.textContent = `ต้องคืนเงินบริษัท ${diff.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
+      } else if (diff < 0) {
+        diffEl.textContent = `ขอเบิกชดเชยเพิ่ม ${Math.abs(diff).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท`;
+      } else {
+        diffEl.textContent = 'ใช้จ่ายพอดีกับยอดเบิก Advance (0.00 บาท)';
+      }
     }
 
     function submitClearAdvanceForm() {
@@ -930,7 +1118,7 @@
       const advDoc = expenses.find(d => d.id === advId);
 
       if (!advDoc || actualAmount <= 0 || !detail) {
-        return alert('กรุณาเลือกรายการเบิก Advance และกรอกยอดใช้จ่ายจริงให้ครบถ้วน');
+        return showNotice('กรุณาเลือกรายการเบิก Advance และกรอกยอดใช้จ่ายจริงให้ครบถ้วน', 'ข้อมูลไม่ครบ');
       }
 
       advDoc.isCleared = true;
@@ -950,179 +1138,241 @@
         status: 'PENDING_HEAD'
       });
       saveAllData();
-      alert('บันทึกใบเคลียร์เงินสนับสนุนเรียบร้อยแล้ว!');
+      document.getElementById('clr-actual-amount').value = '';
+      document.getElementById('clr-detail').value = '';
+      showNotice('บันทึกใบเคลียร์เงินสนับสนุนเรียบร้อยแล้ว!', 'บันทึกสำเร็จ');
       showSection('sec-history');
     }
 
-    // ==================== ใบแสดงรายละเอียดทริป ====================
-    function buildTripRows() {
-      const visibleDocs = currentUser.role === 'admin'
-        ? expenses
-        : expenses.filter(d => d.requesterEmail === currentUser.email);
+    // ==================== 7. ใบแสดงรายละเอียดทริป ====================
+    function getTripRows() {
+      const visibleDocs = expenses.filter(d =>
+        d.formType === 'general' &&
+        d.status !== 'REJECTED' &&
+        d.status !== 'CANCELLED' &&
+        (currentUser.role === 'admin' || currentUser.role === 'head' || currentUser.role === 'manager' || currentUser.role === 'auditor' || d.requesterEmail === currentUser.email)
+      );
 
-      const map = {};
-      const initDate = (dt) => {
-        if (!map[dt]) map[dt] = { date: dt, vehicleDetails: [], allowance: 0, car: 0, fuel: 0, others: 0 };
+      const byDate = {};
+      const ensure = (date) => {
+        if (!byDate[date]) {
+          byDate[date] = { date, vehicleDetails: [], allowance: 0, carRental: 0, fuel: 0, others: 0 };
+        }
       };
 
       visibleDocs.forEach(doc => {
-        if (doc.formType !== 'general' || doc.status === 'REJECTED' || doc.status === 'CANCELLED') return;
-
-        // 1. ดึงจาก "ใบแนบใบเบิกค่าพาหนะ" -> ได้ทั้งข้อความรายละเอียด + เงินค่าเช่ารถยนต์
+        // คอลัมน์รายละเอียดดึงเฉพาะใบแนบใบเบิกค่าพาหนะเท่านั้น
         (doc.vehicleItems || []).forEach(v => {
-          initDate(v.date);
-          map[v.date].vehicleDetails.push(`${v.route} (ทะเบียน ${v.plate})`);
-          map[v.date].car += Number(v.amount || 0);
+          ensure(v.date);
+          byDate[v.date].vehicleDetails.push(`${v.route} (ทะเบียน ${v.plate})`);
+          byDate[v.date].carRental += Number(v.amount || 0);
         });
 
-        // 2. ดึงจาก "รายการเบิกทั่วไป" -> ได้เฉพาะจำนวนเงิน ไม่ดึงรายละเอียด
+        // รายการเบิกทั่วไปนำเฉพาะจำนวนเงินมาลงตามวันที่และหมวดหมู่
         (doc.items || []).forEach(it => {
-          initDate(it.date);
+          ensure(it.date);
           const amt = Number(it.amount || 0);
-          if (it.category === 'เบี้ยเลี้ยง') map[it.date].allowance += amt;
-          else if (it.category === 'ค่าเช่ารถยนต์') map[it.date].car += amt;
-          else if (it.category === 'ค่าน้ำมัน') map[it.date].fuel += amt;
-          else map[it.date].others += amt; // ค่าจอดรถ, ค่าตั๋วเครื่องบิน/ที่พัก, อื่นๆ
+          if (it.category === 'เบี้ยเลี้ยง') byDate[it.date].allowance += amt;
+          else if (it.category === 'ค่าเช่ารถยนต์') byDate[it.date].carRental += amt;
+          else if (it.category === 'ค่าน้ำมัน') byDate[it.date].fuel += amt;
+          else byDate[it.date].others += amt;
         });
       });
 
-      return Object.values(map).sort((a, b) => a.date.localeCompare(b.date));
+      return Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
     }
 
     function renderTripSheet() {
-      document.getElementById('trip-company-header').innerHTML = renderCompanyHeaderHTML('ใบแสดงรายละเอียดทริป (TRIP DETAIL REPORT)');
-      const rows = buildTripRows();
-      const tbody = document.getElementById('trip-table-body');
+      const rows = getTripRows();
+      const tbody = document.getElementById('trip-tbody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="border p-4 text-center text-slate-400">ยังไม่มีข้อมูลการเดินทาง</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="border border-slate-400 p-4 text-center text-slate-400">ยังไม่มีข้อมูลรายการทริป</td></tr>';
         return;
       }
+
       let sumAllow = 0, sumCar = 0, sumFuel = 0, sumOther = 0;
-      tbody.innerHTML = rows.map(r => {
-        const rowTotal = r.allowance + r.car + r.fuel + r.others;
-        sumAllow += r.allowance; sumCar += r.car; sumFuel += r.fuel; sumOther += r.others;
+      const htmlRows = rows.map(r => {
+        const rowTotal = r.allowance + r.carRental + r.fuel + r.others;
+        sumAllow += r.allowance;
+        sumCar += r.carRental;
+        sumFuel += r.fuel;
+        sumOther += r.others;
+        const detailStr = r.vehicleDetails.length > 0 ? r.vehicleDetails.join(', ') : '-';
         return `
           <tr>
             <td class="border border-slate-400 p-2 text-center">${r.date}</td>
-            <td class="border border-slate-400 p-2">${r.vehicleDetails.length ? r.vehicleDetails.join('<br>') : '-'}</td>
-            <td class="border border-slate-400 p-2 text-right">${r.allowance.toLocaleString()}</td>
-            <td class="border border-slate-400 p-2 text-right">${r.car.toLocaleString()}</td>
-            <td class="border border-slate-400 p-2 text-right">${r.fuel.toLocaleString()}</td>
-            <td class="border border-slate-400 p-2 text-right">${r.others.toLocaleString()}</td>
-            <td class="border border-slate-400 p-2 text-right font-bold">${rowTotal.toLocaleString()}</td>
+            <td class="border border-slate-400 p-2">${detailStr}</td>
+            <td class="border border-slate-400 p-2 text-right">${r.allowance.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td class="border border-slate-400 p-2 text-right">${r.carRental.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td class="border border-slate-400 p-2 text-right">${r.fuel.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td class="border border-slate-400 p-2 text-right">${r.others.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td class="border border-slate-400 p-2 text-right font-bold">${rowTotal.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
           </tr>
         `;
-      }).join('') + `
+      }).join('');
+
+      const grandTotal = sumAllow + sumCar + sumFuel + sumOther;
+      tbody.innerHTML = htmlRows + `
         <tr class="bg-slate-100 font-bold">
           <td colspan="2" class="border border-slate-400 p-2 text-right">รวมทั้งสิ้น</td>
-          <td class="border border-slate-400 p-2 text-right">${sumAllow.toLocaleString()}</td>
-          <td class="border border-slate-400 p-2 text-right">${sumCar.toLocaleString()}</td>
-          <td class="border border-slate-400 p-2 text-right">${sumFuel.toLocaleString()}</td>
-          <td class="border border-slate-400 p-2 text-right">${sumOther.toLocaleString()}</td>
-          <td class="border border-slate-400 p-2 text-right text-blue-800">${(sumAllow + sumCar + sumFuel + sumOther).toLocaleString()}</td>
+          <td class="border border-slate-400 p-2 text-right">${sumAllow.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="border border-slate-400 p-2 text-right">${sumCar.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="border border-slate-400 p-2 text-right">${sumFuel.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="border border-slate-400 p-2 text-right">${sumOther.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="border border-slate-400 p-2 text-right text-blue-800">${grandTotal.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
         </tr>
       `;
     }
 
-    // ==================== ประวัติรายการ, การอนุมัติ และการพิมพ์ ====================
+    function printTripSheet() {
+      renderTripSheet();
+      const tableHtml = document.getElementById('trip-sheet-printable').innerHTML;
+      const fullHtml = `
+        <div style="display:flex; align-items:center; gap:14px; border-bottom:2px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <img src="${companyInfo.logo}" style="width:56px; height:56px; object-fit:contain;" />
+          <div>
+            <div style="font-size:17px; font-weight:bold;">${companyInfo.nameTh}</div>
+            <div style="font-size:12px; color:#334155;">${companyInfo.address}</div>
+          </div>
+        </div>
+        <h2 style="text-align:center; font-size:16px; font-weight:bold; margin-bottom:10px;">ใบแสดงรายละเอียดทริป</h2>
+        ${tableHtml}
+      `;
+      openSafePrintWindow(fullHtml, 'ใบแสดงรายละเอียดทริป');
+    }
+
+    // ==================== 8. ประวัติรายการ & ระบบอนุมัติ 2 ลำดับขั้น ====================
     function getStatusBadge(status) {
       const map = {
-        PENDING_HEAD: '<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-xs font-bold">รอหัวหน้าแผนก (ขั้น 1)</span>',
-        PENDING_MGR: '<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs font-bold">รอผู้จัดการแผนก (ขั้น 2)</span>',
-        APPROVED: '<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-xs font-bold">✅ อนุมัติเรียบร้อย</span>',
-        REJECTED: '<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-xs font-bold">❌ ไม่อนุมัติ (ล็อกถาวร)</span>',
-        CANCEL_REQUESTED: '<span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded text-xs font-bold">⏳ รอผู้ตรวจสอบอนุมัติยกเลิก</span>',
-        CANCELLED: '<span class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded text-xs font-bold">ยกเลิกแล้ว</span>'
+        PENDING_HEAD: '<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">รออนุมัติขั้นที่ 1 (หัวหน้า)</span>',
+        PENDING_MGR: '<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-semibold">รออนุมัติขั้นที่ 2 (ผู้จัดการ)</span>',
+        APPROVED: '<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">อนุมัติแล้ว</span>',
+        REJECTED: '<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">ไม่อนุมัติ (ล็อกถาวร)</span>',
+        CANCEL_REQUESTED: '<span class="bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-semibold">รออนุมัติยกเลิก (ผู้ตรวจสอบ)</span>',
+        CANCELLED: '<span class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full font-semibold">ยกเลิกแล้ว</span>'
       };
       return map[status] || status;
     }
 
     function renderHistoryTable() {
-      const list = currentUser.role === 'admin'
+      const list = currentUser.role === 'admin' || currentUser.role === 'auditor'
         ? expenses
         : expenses.filter(d => d.requesterEmail === currentUser.email);
 
-      const tbody = document.getElementById('history-table-body');
+      const tbody = document.getElementById('history-tbody');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="border p-4 text-center text-slate-400">ยังไม่มีประวัติรายการ</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400">ยังไม่มีรายการเบิกค่าใช้จ่าย</td></tr>';
         return;
       }
 
       tbody.innerHTML = list.map(d => `
-        <tr>
-          <td class="border p-2 font-mono font-bold">${d.id}</td>
-          <td class="border p-2">${d.date}</td>
-          <td class="border p-2">${d.formLabel}</td>
-          <td class="border p-2">${d.requesterName}</td>
-          <td class="border p-2 text-right font-bold">${Number(d.totalAmount).toLocaleString()}</td>
-          <td class="border p-2">${getStatusBadge(d.status)}</td>
-          <td class="border p-2 text-center space-x-1">
-            <button onclick="openDocModal('${d.id}')" class="bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded text-xs">
-              ${d.status === 'APPROVED' ? '🖨️ ดู/พิมพ์' : '👁️ ดูเอกสาร'}
+        <tr class="hover:bg-slate-50">
+          <td class="border border-slate-200 p-2 font-mono font-bold text-blue-800">${d.id}</td>
+          <td class="border border-slate-200 p-2">${d.date}</td>
+          <td class="border border-slate-200 p-2">${d.formLabel}</td>
+          <td class="border border-slate-200 p-2">${d.title}</td>
+          <td class="border border-slate-200 p-2">${d.requesterName}</td>
+          <td class="border border-slate-200 p-2 text-right font-bold">${Number(d.totalAmount).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="border border-slate-200 p-2 text-center">${getStatusBadge(d.status)}</td>
+          <td class="border border-slate-200 p-2 text-center space-x-1">
+            <button type="button" onclick="openDocModal('${d.id}')" class="bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded text-xs font-semibold">
+              ดู / พิมพ์
             </button>
-            ${d.status === 'APPROVED' ? `<button onclick="requestCancelDoc('${d.id}')" class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded text-xs">ขอยกเลิก</button>` : ''}
+            ${d.status === 'APPROVED' && (d.requesterEmail === currentUser.email || currentUser.role === 'admin') ? `
+              <button type="button" onclick="requestCancelDoc('${d.id}')" class="bg-orange-600 hover:bg-orange-700 text-white px-2.5 py-1 rounded text-xs font-semibold">
+                ขอยกเลิก
+              </button>
+            ` : ''}
           </td>
         </tr>
       `).join('');
     }
 
     function requestCancelDoc(docId) {
-      const reason = prompt('ระบุเหตุผลที่ต้องการขอยกเลิกรายการที่อนุมัติแล้ว (จะส่งให้ผู้ตรวจสอบพิจารณา):');
-      if (!reason || !reason.trim()) return;
-      const doc = expenses.find(d => d.id === docId);
-      if (doc && doc.status === 'APPROVED') {
-        doc.status = 'CANCEL_REQUESTED';
-        doc.cancelReason = reason.trim();
-        saveAllData();
-        renderHistoryTable();
-        alert('ส่งคำขอยกเลิกไปยังผู้ตรวจสอบเรียบร้อยแล้ว');
-      }
+      showInputPrompt('ระบุเหตุผลที่ต้องการขอยกเลิกรายการที่อนุมัติแล้ว (จะส่งให้ผู้ตรวจสอบพิจารณา):', 'ขอยกเลิกรายการ', (reason) => {
+        if (!reason) return;
+        const doc = expenses.find(d => d.id === docId);
+        if (doc && doc.status === 'APPROVED') {
+          doc.status = 'CANCEL_REQUESTED';
+          doc.cancelReason = reason;
+          saveAllData();
+          renderHistoryTable();
+          showNotice('ส่งคำขอยกเลิกไปยังผู้ตรวจสอบเรียบร้อยแล้ว', 'ส่งคำขอสำเร็จ');
+        }
+      });
     }
 
     function renderApprovals() {
-      const box = document.getElementById('approval-list-container');
-      const list = expenses.filter(d => {
-        if (currentUser.role === 'head') return d.status === 'PENDING_HEAD';
-        if (currentUser.role === 'manager') return d.status === 'PENDING_MGR';
-        if (currentUser.role === 'auditor') return d.status === 'CANCEL_REQUESTED';
-        if (currentUser.role === 'admin') return ['PENDING_HEAD', 'PENDING_MGR', 'CANCEL_REQUESTED'].includes(d.status);
+      const container = document.getElementById('approvals-list');
+      const role = currentUser.role;
+
+      const pendingList = expenses.filter(d => {
+        if (role === 'admin') return ['PENDING_HEAD', 'PENDING_MGR', 'CANCEL_REQUESTED'].includes(d.status);
+        if (role === 'head') return d.status === 'PENDING_HEAD';
+        if (role === 'manager') return d.status === 'PENDING_MGR';
+        if (role === 'auditor') return d.status === 'CANCEL_REQUESTED';
         return false;
       });
 
-      if (list.length === 0) {
-        box.innerHTML = '<div class="p-8 text-center text-slate-400 border rounded-xl">ไม่มีรายการรออนุมัติในสิทธิ์ของคุณ</div>';
+      if (pendingList.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-slate-400 border border-dashed rounded-xl">ไม่มีรายการรออนุมัติหรือตรวจสอบสำหรับตำแหน่งของคุณในขณะนี้</div>';
         return;
       }
 
-      box.innerHTML = list.map(d => {
+      container.innerHTML = pendingList.map(d => {
         const isMarketing = d.formType === 'marketing_advance' || d.formType === 'marketing_support';
-        const needApprover1Comment = isMarketing && d.status === 'PENDING_HEAD';
+        const needApp1Comment = d.status === 'PENDING_HEAD' && isMarketing;
+
         return `
-          <div class="border rounded-xl p-4 bg-slate-50 space-y-3">
+          <div class="border border-slate-300 rounded-xl p-4 space-y-3 bg-slate-50/60">
             <div class="flex flex-wrap justify-between items-start gap-2">
               <div>
-                <div class="font-bold text-blue-900">${d.id} — ${d.formLabel}</div>
-                <div class="text-sm text-slate-600">เรื่อง: <b>${d.title}</b> | ผู้ขอเบิก: ${d.requesterName} | วันที่: ${d.date}</div>
-                <div class="text-base font-bold text-emerald-700 mt-1">ยอดเงิน: ${Number(d.totalAmount).toLocaleString()} บาท</div>
-                ${d.cancelReason ? `<div class="text-xs text-rose-700 mt-1">เหตุผลขอยกเลิก: ${d.cancelReason}</div>` : ''}
+                <span class="font-mono font-bold text-blue-800">${d.id}</span> • <span class="font-bold">${d.formLabel}</span>
+                <div class="text-sm font-semibold text-slate-800 mt-0.5">${d.title}</div>
+                <div class="text-xs text-slate-500">ผู้ขอเบิก: ${d.requesterName} | วันที่: ${d.date}</div>
               </div>
-              <div>${getStatusBadge(d.status)}</div>
+              <div class="text-right">
+                <div class="text-lg font-bold text-blue-900">${Number(d.totalAmount).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
+                <div>${getStatusBadge(d.status)}</div>
+              </div>
             </div>
 
-            ${needApprover1Comment ? `
-              <div class="bg-amber-50 border border-amber-300 p-3 rounded-lg">
-                <label class="block text-xs font-bold text-amber-900 mb-1">* ข้อเสนอแนะของผู้อนุมัติขั้นที่ 1 (บังคับกรอกก่อนกดอนุมัติใบเบิกกิจกรรมการตลาด):</label>
-                <input id="app1-comment-${d.id}" type="text" placeholder="ระบุความเห็น/ข้อเสนอแนะของหัวหน้าแผนก..." class="w-full border rounded px-3 py-1.5 text-sm bg-white" />
+            ${isMarketing ? `
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-3 text-xs space-y-1">
+                <div><b>ยอดขายปีปัจจุบัน:</b> ${Number(d.salesCurrentYear).toLocaleString()} บาท | <b>ยอดขายปีที่แล้ว:</b> ${Number(d.salesLastYear).toLocaleString()} บาท</div>
+                <div><b>ความเห็นผู้ขอเบิก:</b> ${d.requesterComment}</div>
+                ${d.approver1Comment ? `<div><b>ข้อเสนอแนะผู้อนุมัติขั้นที่ 1:</b> ${d.approver1Comment}</div>` : ''}
               </div>
             ` : ''}
 
-            <div class="flex flex-wrap gap-2 pt-2 border-t">
-              <button onclick="openDocModal('${d.id}')" class="bg-slate-600 hover:bg-slate-700 text-white px-3 py-1.5 rounded text-xs font-semibold">👁️ ดูรายละเอียดเต็ม</button>
+            ${d.status === 'CANCEL_REQUESTED' ? `
+              <div class="bg-orange-50 border border-orange-200 rounded-lg p-3 text-xs text-orange-900">
+                <b>เหตุผลที่ขอยกเลิก:</b> ${d.cancelReason || '-'}
+              </div>
+            ` : ''}
+
+            ${needApp1Comment ? `
+              <div>
+                <label class="block text-xs font-bold text-rose-700 mb-1">ข้อเสนอแนะของผู้อนุมัติขั้นที่ 1 (บังคับกรอกสำหรับใบเบิกกิจกรรมการตลาด) *</label>
+                <input id="app1-comment-${d.id}" type="text" placeholder="ระบุข้อเสนอแนะของหัวหน้าแผนกก่อนกดอนุมัติ" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-slate-200">
+              <button type="button" onclick="openDocModal('${d.id}')" class="bg-slate-700 hover:bg-slate-800 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold">
+                ดูเอกสาร
+              </button>
               ${d.status === 'CANCEL_REQUESTED' ? `
-                <button onclick="approveCancelByAuditor('${d.id}')" class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-1.5 rounded text-xs font-bold">✅ ยืนยันอนุมัติการยกเลิก (ผู้ตรวจสอบ)</button>
+                <button type="button" onclick="approveCancelByAuditor('${d.id}')" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold">
+                  ✓ ผู้ตรวจสอบอนุมัติการยกเลิก
+                </button>
               ` : `
-                <button onclick="approveDoc('${d.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded text-xs font-bold">✅ อนุมัติรายการ</button>
-                <button onclick="rejectDoc('${d.id}')" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded text-xs font-bold">❌ ไม่อนุมัติ (ล็อกถาวร)</button>
+                <button type="button" onclick="rejectDoc('${d.id}')" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold">
+                  ✕ ไม่อนุมัติ (ล็อกถาวร)
+                </button>
+                <button type="button" onclick="approveDoc('${d.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-lg text-xs font-bold">
+                  ✓ อนุมัติรายการ
+                </button>
               `}
             </div>
           </div>
@@ -1140,7 +1390,7 @@
         if (isMarketing) {
           const inp = document.getElementById('app1-comment-' + doc.id);
           const comment = inp ? inp.value.trim() : '';
-          if (!comment) return alert('กรุณากรอกข้อเสนอแนะของผู้อนุมัติขั้นที่ 1 ก่อนกดอนุมัติ');
+          if (!comment) return showNotice('กรุณากรอกข้อเสนอแนะของผู้อนุมัติขั้นที่ 1 ก่อนกดอนุมัติ', 'จำเป็นต้องระบุข้อเสนอแนะ');
           doc.approver1Comment = comment;
         }
         doc.status = 'PENDING_MGR';
@@ -1153,21 +1403,22 @@
       }
       saveAllData();
       renderApprovals();
-      alert('อนุมัติรายการเรียบร้อยแล้ว');
+      showNotice('อนุมัติรายการเรียบร้อยแล้ว', 'อนุมัติสำเร็จ');
     }
 
     function rejectDoc(docId) {
-      const reason = prompt('ระบุเหตุผลที่ "ไม่อนุมัติ" (เมื่อยืนยันแล้วจะล็อกถาวร ยกเลิกไม่ได้):');
-      if (!reason || !reason.trim()) return;
-      const doc = expenses.find(d => d.id === docId);
-      if (doc) {
-        doc.status = 'REJECTED';
-        doc.rejectReason = reason.trim();
-        doc.rejectedBy = currentUser.name;
-        saveAllData();
-        renderApprovals();
-        alert('บันทึกไม่อนุมัติเรียบร้อยแล้ว (รายการถูกล็อกถาวร)');
-      }
+      showInputPrompt('ระบุเหตุผลที่ "ไม่อนุมัติ" (เมื่อยืนยันแล้วจะล็อกถาวร ยกเลิกไม่ได้):', 'ยืนยันการไม่อนุมัติ', (reason) => {
+        if (!reason) return;
+        const doc = expenses.find(d => d.id === docId);
+        if (doc) {
+          doc.status = 'REJECTED';
+          doc.rejectReason = reason;
+          doc.rejectedBy = currentUser.name;
+          saveAllData();
+          renderApprovals();
+          showNotice('บันทึกไม่อนุมัติเรียบร้อยแล้ว (รายการถูกล็อกถาวร)', 'บันทึกเรียบร้อย');
+        }
+      });
     }
 
     function approveCancelByAuditor(docId) {
@@ -1177,194 +1428,208 @@
         doc.auditorName = currentUser.name;
         saveAllData();
         renderApprovals();
-        alert('ผู้ตรวจสอบอนุมัติการยกเลิกรายการเรียบร้อยแล้ว');
+        showNotice('ผู้ตรวจสอบอนุมัติการยกเลิกรายการเรียบร้อยแล้ว', 'อนุมัติการยกเลิกสำเร็จ');
       }
     }
 
-    // ==================== สร้างหน้าเอกสารมาตรฐาน & สั่งพิมพ์ (window.open) ====================
-    function renderCompanyHeaderHTML(docTitle) {
-      return `
-        <div class="flex items-center justify-between border-b-2 border-slate-800 pb-3 mb-4">
-          <div class="flex items-center gap-3">
-            <img src="${companyInfo.logo}" style="width:56px;height:56px;object-fit:contain;" />
+    // ==================== 9. ตัวอย่างเอกสาร A4 และการพิมพ์ (ใบแนบขึ้นหน้าใหม่ + ไม่ซ้ำช่องลงนาม) ====================
+    function buildDocumentHtml(doc) {
+      const headerHtml = `
+        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #1e293b; padding-bottom:10px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${companyInfo.logo}" style="width:54px; height:54px; object-fit:contain;" />
             <div>
-              <div class="font-bold text-base text-slate-900">${companyInfo.nameTh}</div>
-              <div class="text-xs font-semibold text-slate-600">${companyInfo.nameEn}</div>
-              <div class="text-xs text-slate-500">${companyInfo.address}</div>
+              <div style="font-size:16px; font-weight:bold;">${companyInfo.nameTh}</div>
+              <div style="font-size:11px; color:#475569;">${companyInfo.address}</div>
             </div>
           </div>
-          <div class="text-right">
-            <div class="font-bold text-base text-blue-900">${docTitle}</div>
+          <div style="text-align:right; font-size:12px;">
+            <div><b>เลขที่:</b> ${doc.id}</div>
+            <div><b>วันที่:</b> ${doc.date}</div>
           </div>
         </div>
       `;
-    }
 
-    function renderSignatureBlockHTML(doc) {
-      return `
-        <div class="mt-6 pt-4 border-t border-slate-400">
-          ${doc.status === 'APPROVED' ? `<div style="display:inline-block;border:2px solid #16a34a;color:#16a34a;font-weight:bold;padding:3px 12px;margin-bottom:10px;">APPROVED / อนุมัติสมบูรณ์</div>` : ''}
-          <table class="w-full text-xs border-collapse border border-slate-400 text-center">
-            <tr>
-              <td class="border border-slate-400 p-2 w-1/3">
-                <div class="font-bold mb-4">ผู้ขอเบิก</div>
-                <div>(${doc.requesterName})</div>
-                <div class="text-slate-500">วันที่ ${doc.date}</div>
-              </td>
-              <td class="border border-slate-400 p-2 w-1/3">
-                <div class="font-bold mb-4">ผู้อนุมัติลำดับที่ 1 (หัวหน้าแผนก)</div>
-                <div>${doc.approver1Name ? `(${doc.approver1Name})` : 'รออนุมัติ'}</div>
-                <div class="text-slate-500">${doc.approver1Date ? `วันที่ ${doc.approver1Date}` : '-'}</div>
-              </td>
-              <td class="border border-slate-400 p-2 w-1/3">
-                <div class="font-bold mb-4">ผู้อนุมัติลำดับที่ 2 (ผู้จัดการแผนก)</div>
-                <div>${doc.approver2Name ? `(${doc.approver2Name})` : 'รออนุมัติ'}</div>
-                <div class="text-slate-500">${doc.approver2Date ? `วันที่ ${doc.approver2Date}` : '-'}</div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `;
-    }
-
-    function buildDocumentHTML(doc) {
-      let bodyHtml = renderCompanyHeaderHTML(doc.formLabel);
-      bodyHtml += `
-        <div class="text-sm mb-3 grid grid-cols-2 gap-2">
-          <div><b>เลขที่เอกสาร:</b> ${doc.id}</div>
-          <div class="text-right"><b>วันที่:</b> ${doc.date}</div>
-          <div><b>ผู้ขอเบิก:</b> ${doc.requesterName}</div>
-          <div class="text-right"><b>เรื่อง:</b> ${doc.title}</div>
-        </div>
+      const signatureBlock = `
+        <table style="width:100%; border-collapse:collapse; margin-top:24px; font-size:12px;">
+          <tr>
+            <td style="border:1px solid #475569; padding:10px; width:33%; text-align:center; vertical-align:top;">
+              <div style="font-weight:bold; margin-bottom:24px;">ผู้ขอเบิก</div>
+              <div>(${doc.requesterName})</div>
+              <div style="font-size:11px; color:#64748b;">วันที่ ${doc.date}</div>
+            </td>
+            <td style="border:1px solid #475569; padding:10px; width:33%; text-align:center; vertical-align:top;">
+              <div style="font-weight:bold; margin-bottom:24px;">ผู้อนุมัติลำดับที่ 1 (หัวหน้าแผนก)</div>
+              <div>${doc.approver1Name ? `(${doc.approver1Name})` : '........................................'}</div>
+              <div style="font-size:11px; color:#64748b;">${doc.approver1Date ? `อนุมัติวันที่ ${doc.approver1Date}` : 'รออนุมัติ'}</div>
+            </td>
+            <td style="border:1px solid #475569; padding:10px; width:34%; text-align:center; vertical-align:top;">
+              <div style="font-weight:bold; margin-bottom:24px;">ผู้อนุมัติลำดับที่ 2 (ผู้จัดการแผนก)</div>
+              <div>${doc.approver2Name ? `(${doc.approver2Name})` : '........................................'}</div>
+              <div style="font-size:11px; color:#64748b;">${doc.approver2Date ? `อนุมัติวันที่ ${doc.approver2Date}` : 'รออนุมัติ'}</div>
+            </td>
+          </tr>
+        </table>
       `;
 
       if (doc.formType === 'general') {
         const vehSum = (doc.vehicleItems || []).reduce((s, v) => s + Number(v.amount || 0), 0);
-        bodyHtml += `
-          <table class="w-full text-sm border-collapse border border-slate-400">
-            <thead class="bg-slate-100">
-              <tr>
-                <th class="border border-slate-400 p-2">วันที่</th>
-                <th class="border border-slate-400 p-2">หมวดหมู่</th>
-                <th class="border border-slate-400 p-2">รายละเอียด</th>
-                <th class="border border-slate-400 p-2 text-right">จำนวนเงิน (บาท)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${vehSum > 0 ? `
-                <tr>
-                  <td class="border border-slate-400 p-2 text-center">${doc.date}</td>
-                  <td class="border border-slate-400 p-2 font-semibold">ค่าเช่ารถยนต์ (ตามใบแนบค่าพาหนะ)</td>
-                  <td class="border border-slate-400 p-2">รวมรายการจากใบแนบใบเบิกค่าพาหนะ (${doc.vehicleItems.length} รายการ)</td>
-                  <td class="border border-slate-400 p-2 text-right">${vehSum.toLocaleString()}</td>
-                </tr>
-              ` : ''}
-              ${(doc.items || []).map(it => `
-                <tr>
-                  <td class="border border-slate-400 p-2 text-center">${it.date}</td>
-                  <td class="border border-slate-400 p-2">${it.category}</td>
-                  <td class="border border-slate-400 p-2">${it.desc || '-'}</td>
-                  <td class="border border-slate-400 p-2 text-right">${Number(it.amount).toLocaleString()}</td>
-                </tr>
-              `).join('')}
-              <tr class="font-bold bg-slate-100">
-                <td colspan="3" class="border border-slate-400 p-2 text-right">รวมยอดเบิกทั้งสิ้น</td>
-                <td class="border border-slate-400 p-2 text-right">${Number(doc.totalAmount).toLocaleString()}</td>
-              </tr>
-            </tbody>
-          </table>
-        `;
-        // ช่องลงนามชุดเดียวในหน้าแรก
-        bodyHtml += renderSignatureBlockHTML(doc);
+        let rowsHtml = '';
+        if (vehSum > 0) {
+          rowsHtml += `
+            <tr>
+              <td style="border:1px solid #475569; padding:6px; text-align:center;">${doc.date}</td>
+              <td style="border:1px solid #475569; padding:6px;">ค่าเช่ารถยนต์</td>
+              <td style="border:1px solid #475569; padding:6px;">ตามใบแนบใบเบิกค่าพาหนะ (${doc.vehicleItems.length} รายการ)</td>
+              <td style="border:1px solid #475569; padding:6px; text-align:right;">${vehSum.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            </tr>
+          `;
+        }
+        (doc.items || []).forEach(it => {
+          rowsHtml += `
+            <tr>
+              <td style="border:1px solid #475569; padding:6px; text-align:center;">${it.date}</td>
+              <td style="border:1px solid #475569; padding:6px;">${it.category}</td>
+              <td style="border:1px solid #475569; padding:6px;">${it.desc || '-'}</td>
+              <td style="border:1px solid #475569; padding:6px; text-align:right;">${Number(it.amount).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            </tr>
+          `;
+        });
 
-        // ใบแนบใบเบิกค่าพาหนะ ขึ้นหน้ากระดาษใหม่ (ไม่มีช่องลงนามซ้ำ)
-        if (doc.vehicleItems && doc.vehicleItems.length > 0) {
-          bodyHtml += `
+        // หน้า 2: ใบแนบใบเบิกค่าพาหนะ (ขึ้นหน้ากระดาษใหม่ และไม่ใส่ช่องลงนามซ้ำซ้อน)
+        let vehicleAttachmentPage = '';
+        if ((doc.vehicleItems || []).length > 0) {
+          const vRows = doc.vehicleItems.map((v, idx) => `
+            <tr>
+              <td style="border:1px solid #475569; padding:6px; text-align:center;">${idx + 1}</td>
+              <td style="border:1px solid #475569; padding:6px; text-align:center;">${v.date}</td>
+              <td style="border:1px solid #475569; padding:6px; text-align:center;">${v.plate}</td>
+              <td style="border:1px solid #475569; padding:6px;">${v.route}</td>
+              <td style="border:1px solid #475569; padding:6px; text-align:right;">${Number(v.amount).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            </tr>
+          `).join('');
+
+          vehicleAttachmentPage = `
             <div class="page-break-new">
-              ${renderCompanyHeaderHTML('ใบแนบใบเบิกค่าพาหนะ (แสดงในใบแสดงรายละเอียดทริป)')}
-              <div class="text-sm mb-2"><b>อ้างอิงเลขที่ใบเบิก:</b> ${doc.id} | <b>ผู้ขอเบิก:</b> ${doc.requesterName}</div>
-              <table class="w-full text-sm border-collapse border border-slate-400">
-                <thead class="bg-slate-100">
-                  <tr>
-                    <th class="border border-slate-400 p-2">วันที่เดินทาง</th>
-                    <th class="border border-slate-400 p-2">ทะเบียนรถ</th>
-                    <th class="border border-slate-400 p-2">รายละเอียดเส้นทาง</th>
-                    <th class="border border-slate-400 p-2 text-right">ค่าเช่ารถยนต์ (บาท)</th>
+              ${headerHtml}
+              <h3 style="text-align:center; font-size:15px; font-weight:bold; margin-bottom:8px;">
+                ใบแนบใบเบิกค่าพาหนะ (แสดงในใบแสดงรายละเอียดทริป)
+              </h3>
+              <div style="font-size:12px; margin-bottom:8px;">
+                <b>อ้างอิงเอกสาร:</b> ${doc.id} | <b>เรื่อง:</b> ${doc.title} | <b>ผู้ขอเบิก:</b> ${doc.requesterName}
+              </div>
+              <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    <th style="border:1px solid #475569; padding:6px; width:45px;">ลำดับ</th>
+                    <th style="border:1px solid #475569; padding:6px; width:95px;">วันที่</th>
+                    <th style="border:1px solid #475569; padding:6px; width:110px;">ทะเบียนรถ</th>
+                    <th style="border:1px solid #475569; padding:6px; text-align:left;">เส้นทาง / รายละเอียดการเดินทาง</th>
+                    <th style="border:1px solid #475569; padding:6px; text-align:right; width:120px;">จำนวนเงิน (บาท)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${doc.vehicleItems.map(v => `
-                    <tr>
-                      <td class="border border-slate-400 p-2 text-center">${v.date}</td>
-                      <td class="border border-slate-400 p-2 text-center">${v.plate}</td>
-                      <td class="border border-slate-400 p-2">${v.route}</td>
-                      <td class="border border-slate-400 p-2 text-right">${Number(v.amount).toLocaleString()}</td>
-                    </tr>
-                  `).join('')}
-                  <tr class="font-bold bg-slate-100">
-                    <td colspan="3" class="border border-slate-400 p-2 text-right">รวมค่าเช่ารถยนต์ตามใบแนบ</td>
-                    <td class="border border-slate-400 p-2 text-right">${vehSum.toLocaleString()}</td>
+                  ${vRows}
+                  <tr style="background:#f8fafc; font-weight:bold;">
+                    <td colspan="4" style="border:1px solid #475569; padding:6px; text-align:right;">รวมค่าพาหนะทั้งสิ้น</td>
+                    <td style="border:1px solid #475569; padding:6px; text-align:right;">${vehSum.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           `;
         }
-        return bodyHtml;
+
+        return `
+          <div>
+            ${headerHtml}
+            <h2 style="text-align:center; font-size:16px; font-weight:bold; margin-bottom:10px;">${doc.formLabel}</h2>
+            <div style="font-size:12px; margin-bottom:10px;">
+              <b>ผู้ขอเบิก:</b> ${doc.requesterName} | <b>วัตถุประสงค์ / ทริป:</b> ${doc.title}
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="border:1px solid #475569; padding:6px; width:95px;">วันที่</th>
+                  <th style="border:1px solid #475569; padding:6px; width:140px;">หมวดหมู่</th>
+                  <th style="border:1px solid #475569; padding:6px; text-align:left;">รายละเอียด</th>
+                  <th style="border:1px solid #475569; padding:6px; text-align:right; width:120px;">จำนวนเงิน (บาท)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr style="background:#f8fafc; font-weight:bold;">
+                  <td colspan="3" style="border:1px solid #475569; padding:6px; text-align:right;">รวมเงินเบิกทั้งสิ้น</td>
+                  <td style="border:1px solid #475569; padding:6px; text-align:right;">${Number(doc.totalAmount).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+                </tr>
+              </tbody>
+            </table>
+            ${signatureBlock}
+          </div>
+          ${vehicleAttachmentPage}
+        `;
       }
 
+      // เอกสารฟอร์ม 2, 3, 4, 5
+      let extraInfo = '';
       if (doc.formType === 'entertainment') {
-        bodyHtml += `
-          <div class="border border-slate-400 p-4 text-sm space-y-2">
-            <div><b>ชื่อโรงพยาบาล:</b> ${doc.hospitalName}</div>
-            <div><b>ชื่อแพทย์:</b> ${doc.doctorName}</div>
-            <div><b>รายละเอียดค่ารับรอง:</b> ${doc.detail}</div>
-            <div class="text-base font-bold pt-2">จำนวนเงินที่ขอเบิก: ${Number(doc.totalAmount).toLocaleString()} บาท</div>
-          </div>
+        extraInfo = `
+          <div><b>ชื่อโรงพยาบาล:</b> ${doc.hospitalName}</div>
+          <div><b>ชื่อแพทย์:</b> ${doc.doctorName}</div>
+          <div><b>รายละเอียดการรับรอง:</b> ${doc.detail}</div>
         `;
       } else if (doc.formType === 'marketing_advance' || doc.formType === 'marketing_support') {
-        bodyHtml += `
-          <div class="border border-slate-400 p-4 text-sm space-y-2">
-            <div><b>หน่วยงาน/โรงพยาบาล:</b> ${doc.target}</div>
-            <div><b>ยอดขายปีปัจจุบัน:</b> ${Number(doc.salesCurrentYear).toLocaleString()} บาท | <b>ยอดขายปีที่แล้ว:</b> ${Number(doc.salesLastYear).toLocaleString()} บาท</div>
-            <div><b>รายละเอียดกิจกรรม:</b> ${doc.detail}</div>
-            <div><b>ความเห็น/ข้อเสนอแนะของผู้ขอเบิก:</b> ${doc.requesterComment}</div>
-            <div class="bg-amber-50 p-2 border border-amber-300"><b>ข้อเสนอแนะของผู้อนุมัติขั้นที่ 1 (หัวหน้าแผนก):</b> ${doc.approver1Comment || '-'}</div>
-            <div class="text-base font-bold pt-2">งบประมาณที่ขออนุมัติ: ${Number(doc.totalAmount).toLocaleString()} บาท</div>
-          </div>
+        extraInfo = `
+          <div><b>กลุ่มเป้าหมาย / สถานที่:</b> ${doc.target}</div>
+          <div><b>ยอดขายปีปัจจุบัน:</b> ${Number(doc.salesCurrentYear).toLocaleString()} บาท | <b>ยอดขายปีที่แล้ว:</b> ${Number(doc.salesLastYear).toLocaleString()} บาท</div>
+          <div><b>รายละเอียดกิจกรรม:</b> ${doc.detail}</div>
+          <div><b>ความเห็นข้อเสนอแนะ (ผู้ขอเบิก):</b> ${doc.requesterComment}</div>
+          <div><b>ข้อเสนอแนะผู้อนุมัติขั้นที่ 1:</b> ${doc.approver1Comment || '-'}</div>
         `;
       } else if (doc.formType === 'marketing_clear') {
-        bodyHtml += `
-          <div class="border border-slate-400 p-4 text-sm space-y-2">
-            <div><b>อ้างอิงใบเบิก Advance เลขที่:</b> ${doc.refAdvanceId}</div>
-            <div><b>ยอดเบิก Advance:</b> ${Number(doc.advanceAmount).toLocaleString()} บาท | <b>ยอดใช้จ่ายจริง:</b> ${Number(doc.totalAmount).toLocaleString()} บาท</div>
-            <div><b>สรุปผลต่าง:</b> ${doc.diffSummary}</div>
-            <div><b>รายละเอียดค่าใช้จ่ายจริง:</b> ${doc.detail}</div>
-          </div>
+        extraInfo = `
+          <div><b>อ้างอิงเลขที่ Advance:</b> ${doc.refAdvanceId} (ยอดเบิกไว้ ${Number(doc.advanceAmount).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท)</div>
+          <div><b>สรุปส่วนต่าง:</b> ${doc.diffSummary}</div>
+          <div><b>รายละเอียดการใช้จ่ายจริง:</b> ${doc.detail}</div>
         `;
       }
 
-      bodyHtml += renderSignatureBlockHTML(doc);
-      return bodyHtml;
+      return `
+        <div>
+          ${headerHtml}
+          <h2 style="text-align:center; font-size:16px; font-weight:bold; margin-bottom:12px;">${doc.formLabel}</h2>
+          <div style="border:1px solid #475569; padding:12px; font-size:13px; line-height:1.7;">
+            <div><b>ผู้ขอเบิก:</b> ${doc.requesterName}</div>
+            <div><b>เรื่อง / โครงการ:</b> ${doc.title}</div>
+            ${extraInfo}
+            <div style="margin-top:8px; font-size:15px;"><b>จำนวนเงินรวมทั้งสิ้น:</b> ${Number(doc.totalAmount).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div>
+          </div>
+          ${signatureBlock}
+        </div>
+      `;
     }
 
+    let currentModalHtml = '';
     function openDocModal(docId) {
       const doc = expenses.find(d => d.id === docId);
       if (!doc) return;
-      document.getElementById('modal-doc-content').innerHTML = buildDocumentHTML(doc);
-      const printBtn = document.getElementById('modal-print-btn');
-      printBtn.classList.toggle('hidden', doc.status !== 'APPROVED');
-      document.getElementById('doc-modal').classList.remove('hidden');
+      currentModalHtml = buildDocumentHtml(doc);
+      document.getElementById('doc-preview-body').innerHTML = currentModalHtml;
+      document.getElementById('doc-preview-modal').classList.remove('hidden');
     }
 
     function closeDocModal() {
-      document.getElementById('doc-modal').classList.add('hidden');
+      document.getElementById('doc-preview-modal').classList.add('hidden');
+    }
+
+    function printCurrentModalDoc() {
+      openSafePrintWindow(currentModalHtml, 'พิมพ์เอกสารอนุมัติ');
     }
 
     function openSafePrintWindow(htmlContent, titleText) {
       const win = window.open('', '_blank', 'width=950,height=750');
       if (!win) {
-        alert('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณากดอนุญาต Pop-up หรือกด Ctrl+P เพื่อสั่งพิมพ์');
+        showNotice('เบราว์เซอร์บล็อกหน้าต่างป๊อปอัป กรุณากดอนุญาต Pop-up หรือกด Ctrl+P เพื่อสั่งพิมพ์', 'แจ้งเตือนการพิมพ์');
         window.print();
         return;
       }
@@ -1372,46 +1637,36 @@
         <!DOCTYPE html>
         <html lang="th">
         <head>
-          <meta charset="UTF-8">
+          <meta charset="UTF-8" />
           <title>${titleText}</title>
-          <script src="https://cdn.tailwindcss.com"><\/script>
-          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
           <style>
-            body { font-family: 'Sarabun', sans-serif; padding: 24px; color: #000; }
+            body { font-family: 'Sarabun', sans-serif; padding: 20px; color: #0f172a; }
             .page-break-new { page-break-before: always; break-before: page; }
             @media print { .no-print { display: none !important; } }
           </style>
         </head>
         <body>
-          <div class="no-print" style="text-align:right; margin-bottom:16px;">
-            <button onclick="window.print()" style="padding:10px 20px; background:#16a34a; color:#fff; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
-              🖨️ คลิกเพื่อสั่งพิมพ์ / บันทึกเป็น PDF
+          <div class="no-print" style="text-align:right; margin-bottom:12px;">
+            <button onclick="window.print()" style="background:#059669; color:#fff; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">
+              🖨️ สั่งพิมพ์เอกสาร / บันทึก PDF
             </button>
           </div>
           ${htmlContent}
-          <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 600); };<\/script>
+          <script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };<\/script>
         </body>
         </html>
       `);
       win.document.close();
     }
 
-    function printModalDocument() {
-      const content = document.getElementById('modal-doc-content').innerHTML;
-      openSafePrintWindow(content, 'พิมพ์เอกสารอนุมัติ');
-    }
-
-    function printTripSheet() {
-      const content = document.getElementById('trip-printable-area').innerHTML;
-      openSafePrintWindow(content, 'พิมพ์ใบแสดงรายละเอียดทริป');
-    }
-
-    // ==================== แผงควบคุมแอดมิน & ส่งออก Excel ====================
+    // ==================== 10. แผงควบคุมแอดมิน & ส่งออก Excel ====================
     function renderAdminPanel() {
       document.getElementById('cfg-comp-th').value = companyInfo.nameTh;
       document.getElementById('cfg-comp-en').value = companyInfo.nameEn;
       document.getElementById('cfg-comp-addr').value = companyInfo.address;
       document.getElementById('cfg-comp-logo').value = companyInfo.logo;
+      document.getElementById('cfg-gsheet-url').value = googleSheetUrl;
 
       const adminAcc = users.find(u => u.role === 'admin');
       if (adminAcc) {
@@ -1424,15 +1679,16 @@
       tbody.innerHTML = users.map(u => `
         <tr>
           <td class="border p-2 font-semibold">${u.name}</td>
-          <td class="border p-2">${u.email}</td>
-          <td class="border p-2 font-mono">${u.pass}</td>
+          <td class="border p-2 font-mono">${u.email}</td>
           <td class="border p-2">${getRoleName(u.role)}</td>
-          <td class="border p-2 font-bold ${u.status === 'PENDING' ? 'text-amber-600' : u.status === 'ACTIVE' ? 'text-emerald-600' : 'text-rose-600'}">${u.status}</td>
+          <td class="border p-2 text-center font-bold ${u.status === 'ACTIVE' ? 'text-emerald-700' : u.status === 'PENDING' ? 'text-amber-600' : 'text-rose-600'}">
+            ${u.status}
+          </td>
           <td class="border p-2 text-center space-x-1">
-            ${u.status === 'PENDING' ? `
-              <button onclick="adminSetUserStatus('${u.email}', 'ACTIVE')" class="bg-emerald-600 text-white px-2.5 py-1 rounded text-xs font-bold">อนุมัติ</button>
-              <button onclick="adminSetUserStatus('${u.email}', 'REJECTED')" class="bg-rose-600 text-white px-2.5 py-1 rounded text-xs font-bold">ปฏิเสธ</button>
-            ` : '-'}
+            ${u.role !== 'admin' ? `
+              <button type="button" onclick="adminSetUserStatus('${u.email}', 'ACTIVE')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-semibold">อนุมัติ</button>
+              <button type="button" onclick="adminSetUserStatus('${u.email}', 'REJECTED')" class="bg-rose-600 text-white px-2.5 py-1 rounded font-semibold">ไม่อนุมัติ</button>
+            ` : '<span class="text-slate-400">บัญชีหลัก</span>'}
           </td>
         </tr>
       `).join('');
@@ -1444,13 +1700,13 @@
       const newName = document.getElementById('cfg-admin-name').value.trim();
       const newEmail = document.getElementById('cfg-admin-email').value.trim().toLowerCase();
       const newPass = document.getElementById('cfg-admin-pass').value.trim();
-      if (!newName || !newEmail || !newPass) return alert('กรุณากรอกข้อมูลแอดมินให้ครบทุกช่อง');
+      if (!newName || !newEmail || !newPass) return showNotice('กรุณากรอกข้อมูลแอดมินให้ครบทุกช่อง', 'ข้อมูลไม่ครบ');
       adminAcc.name = newName;
       adminAcc.email = newEmail;
       adminAcc.pass = newPass;
       saveAllData();
       renderAdminPanel();
-      alert('อัปเดตอีเมลและรหัสผ่านแอดมินเรียบร้อยแล้ว');
+      showNotice('อัปเดตอีเมลและรหัสผ่านแอดมินเรียบร้อยแล้ว', 'บันทึกสำเร็จ');
     }
 
     function adminSetUserStatus(email, newStatus) {
@@ -1459,18 +1715,8 @@
         u.status = newStatus;
         saveAllData();
         renderAdminPanel();
-        alert(`อัปเดตสถานะของ ${u.email} เป็น ${newStatus} เรียบร้อยแล้ว`);
+        showNotice(`อัปเดตสถานะของ ${u.email} เป็น ${newStatus} เรียบร้อยแล้ว`, 'อัปเดตสิทธิ์สำเร็จ');
       }
-    }
-
-    function uploadCompanyLogo(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById('cfg-comp-logo').value = reader.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function saveCompanyConfig() {
@@ -1480,41 +1726,56 @@
       companyInfo.logo = document.getElementById('cfg-comp-logo').value.trim() || companyInfo.logo;
       saveAllData();
       applyCompanyBranding();
-      alert('บันทึกโลโก้และข้อมูลบริษัทเรียบร้อยแล้ว');
+      showNotice('บันทึกโลโก้และข้อมูลบริษัทเรียบร้อยแล้ว', 'บันทึกสำเร็จ');
+    }
+
+    function updateBadges() {
+      const pendingUsers = users.filter(u => u.status === 'PENDING').length;
+      const badgeU = document.getElementById('badge-pending-users');
+      if (badgeU) badgeU.textContent = pendingUsers;
+
+      const pendingDocs = expenses.filter(d => ['PENDING_HEAD', 'PENDING_MGR', 'CANCEL_REQUESTED'].includes(d.status)).length;
+      const badgeD = document.getElementById('badge-pending-docs');
+      if (badgeD) badgeD.textContent = pendingDocs;
     }
 
     function exportAllToExcel() {
-      if (typeof XLSX === 'undefined') return alert('ไม่สามารถโหลดไลบรารี Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต');
+      if (typeof XLSX === 'undefined') return showNotice('ไม่สามารถโหลดไลบรารี Excel ได้ กรุณาเชื่อมต่ออินเทอร์เน็ต', 'เกิดข้อผิดพลาด');
       const wb = XLSX.utils.book_new();
 
       const summaryRows = expenses.map(d => ({
         'เลขที่เอกสาร': d.id,
         'วันที่': d.date,
-        'ประเภทแบบฟอร์ม': d.formLabel,
-        'ชื่อเรื่อง/โครงการ': d.title,
+        'ประเภทฟอร์ม': d.formLabel,
+        'เรื่อง/โครงการ': d.title,
         'ผู้ขอเบิก': d.requesterName,
-        'ยอดเงินรวม (บาท)': d.totalAmount,
-        'สถานะ': d.status,
-        'ข้อเสนอแนะขั้นที่ 1': d.approver1Comment || '-'
+        'ยอดเงิน (บาท)': Number(d.totalAmount || 0),
+        'สถานะ': d.status
       }));
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'สรุปรายการเบิกทั้งหมด');
+      const ws1 = XLSX.utils.json_to_sheet(summaryRows.length ? summaryRows : [{ 'แจ้งเตือน': 'ยังไม่มีข้อมูล' }]);
+      XLSX.utils.book_append_sheet(wb, ws1, 'สรุปรายการเบิกทั้งหมด');
 
-      const tripRows = buildTripRows().map(r => ({
+      const tripRows = getTripRows().map(r => ({
         'วันที่': r.date,
-        'รายละเอียด (เฉพาะใบแนบค่าพาหนะ)': r.vehicleDetails.join(', ') || '-',
+        'รายละเอียด (ใบแนบค่าพาหนะ)': r.vehicleDetails.join(', ') || '-',
         'เบี้ยเลี้ยง': r.allowance,
-        'ค่าเช่ารถยนต์': r.car,
+        'ค่าเช่ารถยนต์': r.carRental,
         'ค่าน้ำมัน': r.fuel,
-        'อื่นๆ': r.others,
-        'รวมต่อวัน': r.allowance + r.car + r.fuel + r.others
+        'อื่นๆ (จอดรถ/ตั๋ว/ที่พัก)': r.others,
+        'รวมรายวัน': r.allowance + r.carRental + r.fuel + r.others
       }));
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tripRows), 'ใบแสดงรายละเอียดทริป');
+      const ws2 = XLSX.utils.json_to_sheet(tripRows.length ? tripRows : [{ 'แจ้งเตือน': 'ยังไม่มีข้อมูลทริป' }]);
+      XLSX.utils.book_append_sheet(wb, ws2, 'ใบแสดงรายละเอียดทริป');
 
       XLSX.writeFile(wb, `รายงานเบิกค่าใช้จ่าย_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
-    // เริ่มต้นทำงาน
+    // เริ่มต้นทำงานและซิงก์ข้อมูลจาก Google Sheets อัตโนมัติ (ถ้าเชื่อมต่อไว้)
     applyCompanyBranding();
+    syncFromGoogleSheets(false);
+    setInterval(() => {
+      if (googleSheetUrl && currentUser) syncFromGoogleSheets(false);
+    }, 20000);
   </script>
 </body>
 </html>
