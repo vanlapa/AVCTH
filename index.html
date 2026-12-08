@@ -523,7 +523,7 @@
             </button>
           </div>
           <p class="text-xs text-slate-600">
-            วางลิงก์ <b>https://script.google.com/macros/s/AKfycbyrXwJhVuUWUUw1rLpo8qdiPxgcllZcnm4V4F2x7kmdwm-xqn0pK1qjtXlajZSnAPNK/exec</b> จาก Google Apps Script ด้านล่างนี้ แล้วกดบันทึก ข้อมูลการสมัครสมาชิก ใบเบิก และสถานะอนุมัติของทุกคนจะถูกเก็บใน Google Sheets และซิงก์หากันข้ามเครื่องทันที
+            <b>สำคัญ:</b> หากต้องการให้เครื่องอื่นออนไลน์อัตโนมัติโดยไม่ต้องตั้งค่าเอง ให้นำลิงก์ Web App URL ไปวางในตัวแปร <code>EMBEDDED_GOOGLE_SHEET_URL</code> ในไฟล์ <code>index.html</code> บน GitHub ด้วยครับ
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="cfg-gsheet-url" type="url" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
@@ -534,34 +534,61 @@
           <textarea id="apps-script-template" readonly class="hidden">function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName('DB_STORE') || ss.insertSheet('DB_STORE');
-  var val = sheet.getRange('A1').getValue();
-  if (!val) val = JSON.stringify({ users: [], expenses: [], companyInfo: null });
+  var val = sheet.getRange('A1').getValue() || JSON.stringify({ users: [], expenses: [], companyInfo: null });
   return ContentService.createTextOutput(val).setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('DB_STORE') || ss.insertSheet('DB_STORE');
-  var payload = JSON.parse(e.postData.contents);
-  sheet.getRange('A1').setValue(JSON.stringify(payload));
-  updateReadableSheets(ss, payload);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('DB_STORE') || ss.insertSheet('DB_STORE');
+    var raw = sheet.getRange('A1').getValue();
+    var db = raw ? JSON.parse(raw) : { users: [], expenses: [], companyInfo: null };
+    if (!Array.isArray(db.users)) db.users = [];
+    if (!Array.isArray(db.expenses)) db.expenses = [];
+
+    var req = JSON.parse(e.postData.contents);
+    if (req.action === 'REGISTER_USER') {
+      if (!db.users.some(function(u) { return u.email === req.user.email; })) db.users.push(req.user);
+    } else if (req.action === 'ADD_EXPENSE') {
+      db.expenses.unshift(req.expense);
+      if (req.clearAdvanceId) {
+        db.expenses.forEach(function(d) { if (d.id === req.clearAdvanceId) d.isCleared = true; });
+      }
+    } else if (req.action === 'UPDATE_EXPENSE') {
+      db.expenses = db.expenses.map(function(d) { return d.id === req.expense.id ? req.expense : d; });
+    } else if (req.action === 'UPDATE_USER') {
+      db.users = db.users.map(function(u) { return u.email === req.user.email ? req.user : u; });
+    } else if (req.action === 'SAVE_CONFIG') {
+      if (req.companyInfo) db.companyInfo = req.companyInfo;
+      if (req.adminUser) {
+        var idx = db.users.findIndex(function(u) { return u.role === 'admin'; });
+        if (idx >= 0) db.users[idx] = req.adminUser; else db.users.unshift(req.adminUser);
+      }
+    } else if (req.users && req.expenses) {
+      db = req;
+    }
+
+    sheet.getRange('A1').setValue(JSON.stringify(db));
+    updateReadableSheets(ss, db);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function updateReadableSheets(ss, data) {
   var uSheet = ss.getSheetByName('Users') || ss.insertSheet('Users');
   uSheet.clear();
   uSheet.appendRow(['ชื่อ-นามสกุล', 'อีเมล', 'ตำแหน่ง', 'สถานะ']);
-  (data.users || []).forEach(function(u) {
-    uSheet.appendRow([u.name, u.email, u.role, u.status]);
-  });
+  (data.users || []).forEach(function(u) { uSheet.appendRow([u.name, u.email, u.role, u.status]); });
 
   var eSheet = ss.getSheetByName('Expenses') || ss.insertSheet('Expenses');
   eSheet.clear();
   eSheet.appendRow(['เลขที่เอกสาร', 'วันที่', 'ประเภทฟอร์ม', 'เรื่อง/โครงการ', 'ผู้ขอเบิก', 'ยอดเงิน (บาท)', 'สถานะ']);
-  (data.expenses || []).forEach(function(d) {
-    eSheet.appendRow([d.id, d.date, d.formLabel, d.title, d.requesterName, d.totalAmount, d.status]);
-  });
+  (data.expenses || []).forEach(function(d) { eSheet.appendRow([d.id, d.date, d.formLabel, d.title, d.requesterName, d.totalAmount, d.status]); });
 }</textarea>
         </div>
       </section>
@@ -634,7 +661,7 @@ function updateReadableSheets(ss, data) {
 
     // ==================== 1. การเชื่อมต่อ Google Sheets (ฐานข้อมูลออนไลน์ข้ามเครื่อง) ====================
     // นำ Web App URL จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่าง เพื่อให้ทุกเครื่องเชื่อมต่ออัตโนมัติทันที
-    const EMBEDDED_GOOGLE_SHEET_URL = "";
+    const EMBEDDED_GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyrXwJhVuUWUUw1rLpo8qdiPxgcllZcnm4V4F2x7kmdwm-xqn0pK1qjtXlajZSnAPNK/exec";
 
     let googleSheetUrl = EMBEDDED_GOOGLE_SHEET_URL || localStorage.getItem('exp_gsheet_url_v1') || '';
 
@@ -648,15 +675,17 @@ function updateReadableSheets(ss, data) {
 
     async function syncFromGoogleSheets(showFeedback = false) {
       if (!googleSheetUrl) {
-        updateCloudBadge('⚪ โหมดออฟไลน์ (ยังไม่ต่อ Google Sheets)', 'text-amber-300');
+        updateCloudBadge('⚪ โหมดออฟไลน์ (ยังไม่ใส่ลิงก์ในโค้ด)', 'text-amber-300');
         return;
       }
       try {
         updateCloudBadge('🔄 กำลังซิงก์ Google Sheets...', 'text-sky-300');
-        const res = await fetch(googleSheetUrl + '?t=' + Date.now());
+        const res = await fetch(googleSheetUrl + '?t=' + Date.now(), { redirect: 'follow' });
         const data = await res.json();
         if (data && Array.isArray(data.users) && data.users.length > 0) {
-          users = data.users;
+          // รวมบัญชีแอดมินหลักไว้เสมอเผื่อใน Sheet ยังไม่มี
+          const hasAdmin = data.users.some(u => u.role === 'admin');
+          users = hasAdmin ? data.users : [DEFAULT_USERS[0], ...data.users];
           localStorage.setItem('exp_users_v2', JSON.stringify(users));
         }
         if (data && Array.isArray(data.expenses)) {
@@ -674,19 +703,20 @@ function updateReadableSheets(ss, data) {
         if (showFeedback) showNotice('ดึงข้อมูลล่าสุดจาก Google Sheets เรียบร้อยแล้ว', 'ซิงก์ข้อมูลสำเร็จ');
       } catch (err) {
         updateCloudBadge('🔴 เชื่อมต่อ Google Sheets ขัดข้อง', 'text-rose-300');
-        if (showFeedback) showNotice('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบลิงก์ Web App URL และการตั้งค่าสิทธิ์ Anyone', 'เกิดข้อผิดพลาด');
+        if (showFeedback) showNotice('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบว่าตั้งค่าสิทธิ์เข้าถึงเป็น "ทุกคน (Anyone)" แล้ว', 'เกิดข้อผิดพลาด');
       }
     }
 
-    async function pushToGoogleSheets() {
+    async function pushToGoogleSheets(actionPayload = null) {
       if (!googleSheetUrl) return;
       try {
         updateCloudBadge('☁️ กำลังบันทึกขึ้น Google Sheets...', 'text-sky-300');
+        const bodyData = actionPayload || { users, expenses, companyInfo };
         await fetch(googleSheetUrl, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ users, expenses, companyInfo })
+          body: JSON.stringify(bodyData)
         });
         updateCloudBadge('🟢 บันทึกลง Google Sheets เรียบร้อย', 'text-emerald-300');
       } catch (err) {
@@ -694,12 +724,12 @@ function updateReadableSheets(ss, data) {
       }
     }
 
-    function refreshCurrentView() {
-      if (!currentUser) return;
-      if (!document.getElementById('sec-trip').classList.contains('hidden')) renderTripSheet();
-      if (!document.getElementById('sec-history').classList.contains('hidden')) renderHistoryTable();
-      if (!document.getElementById('sec-approvals').classList.contains('hidden')) renderApprovals();
-      if (!document.getElementById('sec-admin').classList.contains('hidden')) renderAdminPanel();
+    function saveAllData(actionPayload = null) {
+      localStorage.setItem('exp_company_v1', JSON.stringify(companyInfo));
+      localStorage.setItem('exp_users_v2', JSON.stringify(users));
+      localStorage.setItem('exp_docs_v2', JSON.stringify(expenses));
+      updateBadges();
+      pushToGoogleSheets(actionPayload);
     }
 
     function saveGoogleSheetUrl() {
@@ -740,12 +770,13 @@ function updateReadableSheets(ss, data) {
     let currentMarketingSubType = 'marketing_advance';
     let tempVehicleItems = [];
 
-    function saveAllData() {
-      localStorage.setItem('exp_company_v1', JSON.stringify(companyInfo));
-      localStorage.setItem('exp_users_v2', JSON.stringify(users));
-      localStorage.setItem('exp_docs_v2', JSON.stringify(expenses));
-      updateBadges();
-      pushToGoogleSheets();
+    function refreshCurrentView() {
+      const activeSec = Array.from(document.querySelectorAll('.app-section')).find(s => !s.classList.contains('hidden'));
+      if (!activeSec) return;
+      if (activeSec.id === 'sec-trip') renderTripSheet();
+      if (activeSec.id === 'sec-history') renderHistoryTable();
+      if (activeSec.id === 'sec-approvals') renderApprovals();
+      if (activeSec.id === 'sec-admin') renderAdminPanel();
     }
 
     function applyCompanyBranding() {
@@ -823,8 +854,9 @@ function updateReadableSheets(ss, data) {
       if (users.some(u => u.email.toLowerCase() === email)) {
         return showNotice('อีเมลนี้ถูกลงทะเบียนไว้แล้ว', 'อีเมลซ้ำ');
       }
-      users.push({ email, pass, name, role, status: 'PENDING' });
-      saveAllData();
+      const newUser = { email, pass, name, role, status: 'PENDING' };
+      users.push(newUser);
+      saveAllData({ action: 'REGISTER_USER', user: newUser });
       e.target.reset();
       showNotice('ส่งคำขอสมัครเรียบร้อยแล้ว! กรุณารอแอดมินอนุมัติก่อนเข้าสู่ระบบ', 'สมัครสมาชิกสำเร็จ');
       switchAuthTab('login');
@@ -987,7 +1019,7 @@ function updateReadableSheets(ss, data) {
       };
 
       expenses.unshift(newDoc);
-      saveAllData();
+      saveAllData({ action: 'ADD_EXPENSE', expense: newDoc });
       tempVehicleItems = [];
       renderTempVehicleItems();
       document.getElementById('gen-title').value = '';
@@ -1009,8 +1041,7 @@ function updateReadableSheets(ss, data) {
       if (!date || amount <= 0 || !hospitalName || !doctorName || !detail) {
         return showNotice('กรุณากรอกข้อมูลให้ครบทุกช่อง รวมถึงชื่อโรงพยาบาลและชื่อแพทย์', 'ข้อมูลไม่ครบ');
       }
-
-      expenses.unshift({
+      const entDoc = {
         id: 'ENT-' + Date.now().toString().slice(-6),
         formType: 'entertainment',
         formLabel: 'ใบเบิกค่ารับรอง',
@@ -1023,8 +1054,9 @@ function updateReadableSheets(ss, data) {
         requesterName: currentUser.name,
         totalAmount: amount,
         status: 'PENDING_HEAD'
-      });
-      saveAllData();
+      };
+      expenses.unshift(entDoc);
+      saveAllData({ action: 'ADD_EXPENSE', expense: entDoc });
       document.getElementById('ent-amount').value = '';
       document.getElementById('ent-hospital').value = '';
       document.getElementById('ent-doctor').value = '';
@@ -1046,8 +1078,7 @@ function updateReadableSheets(ss, data) {
       if (!date || !project || !target || amount <= 0 || salesCurrentYear === '' || salesLastYear === '' || !detail || !requesterComment) {
         return showNotice('ใบเบิกกิจกรรมการตลาด บังคับกรอกให้ครบทุกหัวข้อ (รวมยอดขายปีปัจจุบัน ยอดขายปีที่แล้ว และความเห็นข้อเสนอแนะ)', 'ข้อมูลไม่ครบ');
       }
-
-      expenses.unshift({
+      const mktDoc = {
         id: 'MKT-' + Date.now().toString().slice(-6),
         formType: currentMarketingSubType,
         formLabel: currentMarketingSubType === 'marketing_advance'
@@ -1066,8 +1097,9 @@ function updateReadableSheets(ss, data) {
         requesterName: currentUser.name,
         totalAmount: amount,
         status: 'PENDING_HEAD'
-      });
-      saveAllData();
+      };
+      expenses.unshift(mktDoc);
+      saveAllData({ action: 'ADD_EXPENSE', expense: mktDoc });
       ['mkt-project', 'mkt-target', 'mkt-amount', 'mkt-sales-curr', 'mkt-sales-last', 'mkt-detail', 'mkt-comment'].forEach(id => {
         document.getElementById(id).value = '';
       });
@@ -1122,7 +1154,7 @@ function updateReadableSheets(ss, data) {
       }
 
       advDoc.isCleared = true;
-      expenses.unshift({
+      const clrDoc = {
         id: 'CLR-' + Date.now().toString().slice(-6),
         formType: 'marketing_clear',
         formLabel: 'ใบเคลียร์เงินสนับสนุน',
@@ -1136,8 +1168,9 @@ function updateReadableSheets(ss, data) {
         requesterEmail: currentUser.email,
         requesterName: currentUser.name,
         status: 'PENDING_HEAD'
-      });
-      saveAllData();
+      };
+      expenses.unshift(clrDoc);
+      saveAllData({ action: 'ADD_EXPENSE', expense: clrDoc, clearAdvanceId: advDoc.id });
       document.getElementById('clr-actual-amount').value = '';
       document.getElementById('clr-detail').value = '';
       showNotice('บันทึกใบเคลียร์เงินสนับสนุนเรียบร้อยแล้ว!', 'บันทึกสำเร็จ');
@@ -1295,7 +1328,7 @@ function updateReadableSheets(ss, data) {
         if (doc && doc.status === 'APPROVED') {
           doc.status = 'CANCEL_REQUESTED';
           doc.cancelReason = reason;
-          saveAllData();
+          saveAllData({ action: 'UPDATE_EXPENSE', expense: doc });
           renderHistoryTable();
           showNotice('ส่งคำขอยกเลิกไปยังผู้ตรวจสอบเรียบร้อยแล้ว', 'ส่งคำขอสำเร็จ');
         }
@@ -1401,7 +1434,7 @@ function updateReadableSheets(ss, data) {
         doc.approver2Name = currentUser.name;
         doc.approver2Date = today;
       }
-      saveAllData();
+      saveAllData({ action: 'UPDATE_EXPENSE', expense: doc });
       renderApprovals();
       showNotice('อนุมัติรายการเรียบร้อยแล้ว', 'อนุมัติสำเร็จ');
     }
@@ -1414,7 +1447,7 @@ function updateReadableSheets(ss, data) {
           doc.status = 'REJECTED';
           doc.rejectReason = reason;
           doc.rejectedBy = currentUser.name;
-          saveAllData();
+          saveAllData({ action: 'UPDATE_EXPENSE', expense: doc });
           renderApprovals();
           showNotice('บันทึกไม่อนุมัติเรียบร้อยแล้ว (รายการถูกล็อกถาวร)', 'บันทึกเรียบร้อย');
         }
@@ -1426,7 +1459,7 @@ function updateReadableSheets(ss, data) {
       if (doc && doc.status === 'CANCEL_REQUESTED') {
         doc.status = 'CANCELLED';
         doc.auditorName = currentUser.name;
-        saveAllData();
+        saveAllData({ action: 'UPDATE_EXPENSE', expense: doc });
         renderApprovals();
         showNotice('ผู้ตรวจสอบอนุมัติการยกเลิกรายการเรียบร้อยแล้ว', 'อนุมัติการยกเลิกสำเร็จ');
       }
@@ -1704,7 +1737,7 @@ function updateReadableSheets(ss, data) {
       adminAcc.name = newName;
       adminAcc.email = newEmail;
       adminAcc.pass = newPass;
-      saveAllData();
+      saveAllData({ action: 'SAVE_CONFIG', adminUser: adminAcc });
       renderAdminPanel();
       showNotice('อัปเดตอีเมลและรหัสผ่านแอดมินเรียบร้อยแล้ว', 'บันทึกสำเร็จ');
     }
@@ -1713,7 +1746,7 @@ function updateReadableSheets(ss, data) {
       const u = users.find(x => x.email === email);
       if (u) {
         u.status = newStatus;
-        saveAllData();
+        saveAllData({ action: 'UPDATE_USER', user: u });
         renderAdminPanel();
         showNotice(`อัปเดตสถานะของ ${u.email} เป็น ${newStatus} เรียบร้อยแล้ว`, 'อัปเดตสิทธิ์สำเร็จ');
       }
@@ -1724,7 +1757,7 @@ function updateReadableSheets(ss, data) {
       companyInfo.nameEn = document.getElementById('cfg-comp-en').value.trim() || companyInfo.nameEn;
       companyInfo.address = document.getElementById('cfg-comp-addr').value.trim() || companyInfo.address;
       companyInfo.logo = document.getElementById('cfg-comp-logo').value.trim() || companyInfo.logo;
-      saveAllData();
+      saveAllData({ action: 'SAVE_CONFIG', companyInfo });
       applyCompanyBranding();
       showNotice('บันทึกโลโก้และข้อมูลบริษัทเรียบร้อยแล้ว', 'บันทึกสำเร็จ');
     }
